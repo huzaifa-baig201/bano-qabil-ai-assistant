@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F6A3B" />
+  <meta name="description" content="Bano Qabil Student Portal, AI Career Coach, Student Account System, 5-Stage Admission Roadmap, and All 16 Official Courses." />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Bano Qabil Student Portal &amp; AI Career Coach</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bqGreen: '#0F6A3B',
+            bqTeal: '#12A382',
+            bqLime: '#7BC143'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    .bq-card {
+      background: #FFFFFF;
+      border: 1px solid #E2ECE8;
+      box-shadow: 0 4px 20px -2px rgba(13, 38, 27, 0.05), 0 1px 3px rgba(13, 38, 27, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+    .bq-card:hover {
+      border-color: #B9D8CB;
+      box-shadow: 0 12px 28px -6px rgba(15, 106, 59, 0.09);
+    }
+
+    html.dark .bq-card {
+      background: linear-gradient(160deg, rgba(13, 38, 27, 0.95), rgba(7, 22, 16, 0.98));
+      border: 1px solid rgba(18, 163, 130, 0.22);
+      box-shadow: 0 10px 32px -4px rgba(0, 0, 0, 0.45);
+    }
+    html.dark .bq-card:hover {
+      border-color: rgba(123, 193, 67, 0.38);
+    }
+
+    .bq-card-elevated {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFB 100%);
+      border: 1px solid #D3E4DD;
+      box-shadow: 0 10px 30px -5px rgba(15, 106, 59, 0.08), 0 2px 6px rgba(13, 38, 27, 0.03);
+    }
+    html.dark .bq-card-elevated {
+      background: linear-gradient(160deg, rgba(15, 45, 32, 0.96), rgba(6, 20, 14, 0.99));
+      border: 1px solid rgba(18, 163, 130, 0.3);
+      box-shadow: 0 16px 40px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    .bq-hero-gradient {
+      background: linear-gradient(135deg, #0A4D2A 0%, #0F6A3B 52%, #12A382 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .bq-hero-gradient::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+      pointer-events: none;
+    }
+
+    .bq-id-card-bg {
+      background: linear-gradient(135deg, #094425 0%, #0F6A3B 52%, #119879 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .bq-id-card-bg::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(123, 193, 67, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    body.compact-mode .bq-card,
+    body.compact-mode .bq-card-elevated {
+      padding: 0.95rem !important;
+    }
+
+    .nav-pill {
+      transition: all 0.2s ease;
+      color: #4A6659;
+    }
+    html.dark .nav-pill {
+      color: #A7F3D0;
+    }
+    .nav-pill:hover:not(.nav-pill-active) {
+      background: rgba(15, 106, 59, 0.08);
+      color: #0F6A3B;
+    }
+    html.dark .nav-pill:hover:not(.nav-pill-active) {
+      background: rgba(18, 163, 130, 0.15);
+      color: #FFFFFF;
+    }
+    .nav-pill-active {
+      background: linear-gradient(135deg, #0F6A3B 0%, #12A382 100%);
+      color: #FFFFFF !important;
+      box-shadow: 0 6px 16px -2px rgba(15, 106, 59, 0.35);
+    }
+
+    .option-card {
+      background: #FFFFFF;
+      border: 1.5px solid #DCE6E2;
+      transition: all 0.2s ease;
+    }
+    html.dark .option-card {
+      background: rgba(10, 32, 22, 0.85);
+      border-color: rgba(18, 163, 130, 0.24);
+    }
+    .option-card:hover {
+      border-color: #12A382;
+      transform: translateY(-2px);
+    }
+    .option-card.selected {
+      border-color: #0F6A3B;
+      background: linear-gradient(135deg, rgba(15, 106, 59, 0.08), rgba(18, 163, 130, 0.12));
+    }
+    html.dark .option-card.selected {
+      border-color: #7BC143;
+      background: linear-gradient(135deg, rgba(18, 163, 130, 0.22), rgba(123, 193, 67, 0.15));
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(15, 106, 59, 0.25);
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-panel {
+      animation: fadeSlideUp 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#F2F6F4] dark:bg-[#05140E] text-[#0D261B] dark:text-[#ECFDF5] min-h-screen flex flex-col selection:bg-[#12A382] selection:text-white antialiased">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#071A12]/95 backdrop-blur-xl border-b border-[#DCE6E2] dark:border-emerald-500/20 shadow-[0_2px_16px_rgba(13,38,27,0.04)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-sm border border-[#D4E3DC] shrink-0 overflow-hidden">
+          <div class="bq-logo-slot w-full h-full flex items-center justify-center"></div>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-extrabold text-base sm:text-lg tracking-tight text-[#0F6A3B] dark:text-white leading-tight truncate">
+              BANO QABIL
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#E7F5EE] dark:bg-emerald-500/20 text-[#0F6A3B] dark:text-emerald-300 border border-[#C3E4D4] dark:border-emerald-500/30">
+              AI Portal
+            </span>
+          </div>
+          <p class="text-[11px] font-semibold text-[#547264] dark:text-emerald-300/80 truncate">
+            Alkhidmat Student Portal &amp; Career Counselor
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="header-profile-pill"
+          onclick="switchTab('profile')"
+          class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-bold text-[#0F6A3B] dark:text-emerald-200 hover:border-[#12A382] transition cursor-pointer"
+          title="Open Student Account"
+        >
+          <span id="header-avatar-badge" class="w-6 h-6 rounded-full bg-[#0F6A3B] text-white text-[10px] font-extrabold flex items-center justify-center overflow-hidden shrink-0">BQ</span>
+          <span id="header-profile-name" class="max-w-[125px] truncate">Sign In / Account</span>
+        </button>
+
+        <button
+          id="theme-toggle-btn"
+          onclick="toggleTheme()"
+          class="p-2.5 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#D4E3DC] dark:border-emerald-500/30 text-[#0F6A3B] dark:text-emerald-200 hover:border-[#12A382] transition cursor-pointer"
+          title="Switch Light / Dark Theme"
+          aria-label="Toggle Theme"
+        >
+          <span id="theme-toggle-icon" class="text-sm leading-none block">🌙</span>
+        </button>
+
+        <button
+          onclick="openSettingsModal()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-bold text-[#0D261B] dark:text-emerald-100 hover:border-[#12A382] transition cursor-pointer"
+          title="Portal Settings"
+        >
+          <span>⚙️</span>
+          <span class="hidden sm:inline">Settings</span>
+        </button>
+
+        <button
+          onclick="switchTab('counselor')"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0F6A3B] to-[#12A382] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-[#0F6A3B]/20 transition cursor-pointer"
+        >
+          <span>🤖</span>
+          <span class="hidden sm:inline">AI Coach</span>
+          <span class="sm:hidden">AI</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2.5 pt-0.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <button id="nav-profiler" onclick="switchTab('profiler')" class="nav-pill nav-pill-active px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer flex items-center gap-1.5">
+        <span>🎯</span> Career Profiler
+      </button>
+      <button id="nav-counselor" onclick="switchTab('counselor')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer flex items-center gap-1.5">
+        <span>💬</span> AI Coach
+      </button>
+      <button id="nav-courses" onclick="switchTab('courses')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer flex items-center gap-1.5">
+        <span>📚</span> All 16 Courses
+      </button>
+      <button id="nav-roadmap" onclick="switchTab('roadmap')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer flex items-center gap-1.5">
+        <span>🗺️</span> Admission Roadmap
+      </button>
+      <button id="nav-profile" onclick="switchTab('profile')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer flex items-center gap-1.5">
+        <span>🪪</span> My Account
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- ==================== TAB 1: CAREER PROFILER ==================== -->
+    <section id="tab-profiler" class="space-y-6 animate-panel">
+      <div class="bq-hero-gradient rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-[#0F6A3B]/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 max-w-2xl">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-lg shrink-0">
+            <div class="bq-logo-slot w-full h-full flex items-center justify-center"></div>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-[11px] font-bold uppercase tracking-wider text-emerald-100 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#7BC143]"></span>
+              Personalized Course Discovery
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-tight leading-snug">
+              Discover Your Best Bano Qabil Course
+            </h2>
+            <p class="text-xs sm:text-sm text-emerald-50/90 mt-1.5 leading-relaxed">
+              Answer 5 quick questions about your passion, skill level, goal, daily time range, and dream—our AI recommends your #1 course and flags courses to avoid initially.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative z-10 flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+          <button
+            onclick="resetProfiler()"
+            class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/25 text-white text-xs font-bold transition cursor-pointer"
+          >
+            ↺ Reset Answers
+          </button>
+          <button
+            onclick="switchTab('profile')"
+            class="px-4 py-2.5 rounded-xl bg-white text-[#0F6A3B] hover:bg-emerald-50 text-xs font-extrabold shadow-md transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span>🪪</span> Student Account
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bq-card-elevated rounded-3xl p-5 sm:p-7 space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="step-label" class="text-[#0F6A3B] dark:text-emerald-300 uppercase tracking-wider">Step 1 of 5 • Your Passion</span>
+              <span id="step-percent" class="px-2.5 py-0.5 rounded-full bg-[#E7F5EE] dark:bg-emerald-500/20 text-[#0F6A3B] dark:text-emerald-300 font-extrabold">20%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[#E3EDE8] dark:bg-emerald-950 overflow-hidden p-0.5">
+              <div id="step-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#0F6A3B] via-[#12A382] to-[#7BC143] transition-all duration-300" style="width: 20%;"></div>
+            </div>
+          </div>
+
+          <div id="profiler-step-1" class="profiler-step space-y-4">
+            <div>
+              <h3 class="font-display text-lg font-extrabold text-[#0D261B] dark:text-white">1. What is your main passion or area of interest?</h3>
+              <p class="text-xs text-[#547264] dark:text-emerald-300/80 mt-1">Select the domain that excites you most to learn and build a career in.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" onclick="selectOption('shauq', 'Coding & Software Development', this)" class="option-card p-4 rounded-2xl text-left cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-lg">💻</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#12A382]">Tech &amp; Code</span>
+                </div>
+                <div class="text-sm font-extrabold">Coding &amp; Software</div>
+                <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-1">Websites, Mobile Apps, Python &amp; Logic</div>
+              </button>
+
+              <button type="button" onclick="selectOption('shauq', 'Graphic Design, UI/UX & Video', this)" class="option-card p-4 rounded-2xl text-left cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-lg">🎨</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#12A382]">Creative</span>
+                </div>
+                <div class="text-sm font-extrabold">Design, UI/UX &amp; Video</div>
+                <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-1">Branding, Visuals, Editing &amp; 3D Art</div>
+              </button>
+
+              <button type="button" onclick="selectOption('shauq', 'Digital Marketing & E-Commerce', this)" class="option-card p-4 rounded-2xl text-left cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-lg">📈</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#12A382]">Growth</span>
+                </div>
+                <div class="text-sm font-extrabold">Marketing &amp; E-Commerce</div>
+                <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-1">Social Ads, SEO, Amazon &amp; Shopify Stores</div>
+              </button>
+
+              <button type="button" onclick="selectOption('shauq', 'Office IT, Data & Communication', this)" class="option-card p-4 rounded-2xl text-left cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-lg">📊</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#12A382]">Foundation</span>
+                </div>
+                <div class="text-sm font-extrabold">Office IT, Data &amp; English</div>
+                <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-1">Computer Basics, Excel &amp; Business Skills</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="profiler-step-2" class="profiler-step hidden space-y-4">
+            <div>
+              <h3 class="font-display text-lg font-extrabold text-[#0D261B] dark:text-white">2. What is your current computer &amp; technical skill level?</h3>
+              <p class="text-xs text-[#547264] dark:text-emerald-300/80 mt-1">Be honest so we place you in a course where you thrive from Day 1.</p>
+            </div>
+            <div class="space-y-3">
+              <button type="button" onclick="selectOption('level', 'Absolute Beginner (Zero Experience)', this)" class="option-card w-full p-4 rounded-2xl text-left cursor-pointer flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-[#E7F5EE] dark:bg-emerald-500/20 flex items-center justify-center text-lg shrink-0">🌱</span>
+                <div>
+                  <div class="text-sm font-extrabold">Absolute Beginner (Zero Experience)</div>
+                  <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-0.5">Starting fresh with computers, typing, internet, or digital tools</div>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectOption('level', 'Basic User (Comfortable with PC/Internet)', this)" class="option-card w-full p-4 rounded-2xl text-left cursor-pointer flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-[#E7F5EE] dark:bg-emerald-500/20 flex items-center justify-center text-lg shrink-0">⚡</span>
+                <div>
+                  <div class="text-sm font-extrabold">Basic User (Comfortable with PC/Internet)</div>
+                  <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-0.5">Can browse, install software, manage files, and use basic MS Office</div>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectOption('level', 'Intermediate (Ready for Coding/Advanced Tools)', this)" class="option-card w-full p-4 rounded-2xl text-left cursor-pointer flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-xl bg-[#E7F5EE] dark:bg-emerald-500/20 flex items-center justify-center text-lg shrink-0">🚀</span>
+                <div>
+                  <div class="text-sm font-extrabold">Intermediate (Ready for Advanced Tracks)</div>
+                  <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-0.5">Already know basic HTML, design software, or marketing concepts</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div id="profiler-step-3" class="profiler-step hidden space-y-4">
+            <div>
+              <h3 class="font-display text-lg font-extrabold text-[#0D261B] dark:text-white">3. What is your primary career goal?</h3>
+              <p class="text-xs text-[#547264] dark:text-emerald-300/80 mt-1">Your target outcome helps prioritize practical job vs. freelance tracks.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" onclick="selectOption('goal', 'Start Online Freelancing Quickly', this)" class="option-card p-4 rounded-2xl text-left cursor-pointer">
+                <div class="text-lg mb-1">🌍</div>
+                <div class="text-sm font-extrabold">Online Freelancing</div>
+                <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-1">Earn via Fiverr, Upwork &amp; international clients</div>
+              </button>
+
+              <button type="button" onclick="selectOption('goal', 'Software House or Corporate Job', this)" class="option-card p-4 rounded-2xl text-left cursor-pointer">
+                <div class="text-lg mb-1">🏢</div>
+                <div class="text-sm font-extrabold">Software / Corporate Job</div>
+                <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-1">Secure a full-time role in IT, design, or finance</div>
+              </button>
+
+              <button type="button" onclick="selectOption('goal', 'Launch My Own Online Business / Brand', this)" class="option-card p-4 rounded-2xl text-left cursor-pointer">
+                <div class="text-lg mb-1">🛍️</div>
+                <div class="text-sm font-extrabold">Own Online Business</div>
+                <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-1">Build an e-commerce store or digital agency</div>
+              </button>
+
+              <button type="button" onclick="selectOption('goal', 'Build Strong Digital Foundations First', this)" class="option-card p-4 rounded-2xl text-left cursor-pointer">
+                <div class="text-lg mb-1">🎓</div>
+                <div class="text-sm font-extrabold">Build Strong Foundations</div>
+                <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-1">Master essential IT &amp; office skills before specializing</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="profiler-step-4" class="profiler-step hidden space-y-4">
+            <div>
+              <h3 class="font-display text-lg font-extrabold text-[#0D261B] dark:text-white">4. How much daily practice time can you commit?</h3>
+              <p class="text-xs text-[#547264] dark:text-emerald-300/80 mt-1">Heavy coding tracks require 3–4+ hours daily, while creative/office tracks fit 1–2 hours.</p>
+            </div>
+            <div class="space-y-3">
+              <button type="button" onclick="selectOption('range', '1 to 2 Hours Daily (Light / Student Schedule)', this)" class="option-card w-full p-4 rounded-2xl text-left cursor-pointer flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-extrabold">⏱️ 1 to 2 Hours Daily</div>
+                  <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-0.5">Ideal alongside school, college, or a part-time job</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-[#E7F5EE] dark:bg-emerald-500/20 text-[11px] font-bold text-[#0F6A3B] dark:text-emerald-300">Flexible</span>
+              </button>
+
+              <button type="button" onclick="selectOption('range', '2 to 4 Hours Daily (Balanced Focus)', this)" class="option-card w-full p-4 rounded-2xl text-left cursor-pointer flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-extrabold">🔥 2 to 4 Hours Daily</div>
+                  <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-0.5">Great balance for building a solid portfolio in 3 months</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-[#E7F5EE] dark:bg-emerald-500/20 text-[11px] font-bold text-[#0F6A3B] dark:text-emerald-300">Balanced</span>
+              </button>
+
+              <button type="button" onclick="selectOption('range', '4+ Hours Daily (Intensive Career Sprint)', this)" class="option-card w-full p-4 rounded-2xl text-left cursor-pointer flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-extrabold">⚡ 4+ Hours Daily</div>
+                  <div class="text-xs text-[#547264] dark:text-emerald-300/75 mt-0.5">Ready for intensive coding, apps, or full-stack engineering</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-[#E7F5EE] dark:bg-emerald-500/20 text-[11px] font-bold text-[#0F6A3B] dark:text-emerald-300">Intensive</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="profiler-step-5" class="profiler-step hidden space-y-4">
+            <div>
+              <h3 class="font-display text-lg font-extrabold text-[#0D261B] dark:text-white">5. What is your biggest career dream?</h3>
+              <p class="text-xs text-[#547264] dark:text-emerald-300/80 mt-1">Pick a dream preset or write your vision in your own words.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setDreamPreset('Earn in USD from home as a top-rated freelancer')" class="px-3 py-1.5 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-semibold hover:border-[#12A382] transition cursor-pointer">
+                💵 Earn in USD Freelancing
+              </button>
+              <button type="button" onclick="setDreamPreset('Become a Full-Stack Web or Mobile App Engineer')" class="px-3 py-1.5 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-semibold hover:border-[#12A382] transition cursor-pointer">
+                💻 Software Engineer
+              </button>
+              <button type="button" onclick="setDreamPreset('Launch my own E-Commerce brand & digital agency')" class="px-3 py-1.5 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-semibold hover:border-[#12A382] transition cursor-pointer">
+                🚀 Own Digital Brand
+              </button>
+              <button type="button" onclick="setDreamPreset('Support my family with a respected IT & office career')" class="px-3 py-1.5 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-semibold hover:border-[#12A382] transition cursor-pointer">
+                🌟 Respected IT Career
+              </button>
+            </div>
+            <textarea
+              id="dream-input"
+              rows="3"
+              oninput="studentProfile.dream = this.value; updateLiveProfileCard();"
+              placeholder="Write your 1–2 year career dream here..."
+              class="w-full px-4 py-3 rounded-2xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs sm:text-sm focus:outline-none focus:border-[#0F6A3B] dark:focus:border-[#7BC143]"
+            ></textarea>
+          </div>
+
+          <div class="pt-3 border-t border-[#E6EFEA] dark:border-emerald-500/20 flex items-center justify-between gap-3">
+            <button
+              id="btn-prev-step"
+              type="button"
+              onclick="changeStep(-1)"
+              disabled
+              class="px-4 py-2.5 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-bold disabled:opacity-40 cursor-pointer transition"
+            >
+              ← Previous
+            </button>
+
+            <button
+              id="btn-next-step"
+              type="button"
+              onclick="changeStep(1)"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0F6A3B] to-[#12A382] hover:opacity-95 text-white text-xs font-extrabold shadow-md shadow-[#0F6A3B]/20 cursor-pointer transition"
+            >
+              Next Step →
+            </button>
+
+            <button
+              id="btn-analyze-profile"
+              type="button"
+              onclick="generateAiVerdict()"
+              class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0F6A3B] via-[#12A382] to-[#7BC143] hover:opacity-95 text-white text-xs font-extrabold shadow-lg shadow-[#0F6A3B]/25 cursor-pointer transition"
+            >
+              ✨ Generate AI Course Match
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bq-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#E6EFEA] dark:border-emerald-500/20">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white p-1.5 border border-[#D4E3DC] flex items-center justify-center shrink-0">
+                  <div class="bq-logo-slot w-full h-full flex items-center justify-center"></div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-[#12A382]">Live Student Snapshot</div>
+                  <h4 class="font-display font-extrabold text-sm text-[#0D261B] dark:text-white">Discovery Profile</h4>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[#E7F5EE] dark:bg-emerald-500/20 text-[11px] font-bold text-[#0F6A3B] dark:text-emerald-300">Auto-Synced</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-start justify-between gap-3 py-1.5 border-b border-[#F0F5F3] dark:border-emerald-500/10">
+                <span class="text-[#547264] dark:text-emerald-300/75 font-semibold shrink-0">Passion:</span>
+                <span id="card-shauq" class="font-bold text-right text-[#0D261B] dark:text-emerald-100">Not selected yet</span>
+              </div>
+              <div class="flex items-start justify-between gap-3 py-1.5 border-b border-[#F0F5F3] dark:border-emerald-500/10">
+                <span class="text-[#547264] dark:text-emerald-300/75 font-semibold shrink-0">Skill Level:</span>
+                <span id="card-level" class="font-bold text-right text-[#0D261B] dark:text-emerald-100">Not selected yet</span>
+              </div>
+              <div class="flex items-start justify-between gap-3 py-1.5 border-b border-[#F0F5F3] dark:border-emerald-500/10">
+                <span class="text-[#547264] dark:text-emerald-300/75 font-semibold shrink-0">Goal:</span>
+                <span id="card-goal" class="font-bold text-right text-[#0D261B] dark:text-emerald-100">Not selected yet</span>
+              </div>
+              <div class="flex items-start justify-between gap-3 py-1.5 border-b border-[#F0F5F3] dark:border-emerald-500/10">
+                <span class="text-[#547264] dark:text-emerald-300/75 font-semibold shrink-0">Daily Range:</span>
+                <span id="card-range" class="font-bold text-right text-[#0D261B] dark:text-emerald-100">Not selected yet</span>
+              </div>
+              <div class="flex items-start justify-between gap-3 pt-1">
+                <span class="text-[#547264] dark:text-emerald-300/75 font-semibold shrink-0">Dream:</span>
+                <span id="card-dream" class="font-bold text-right text-[#0D261B] dark:text-emerald-100">Not written yet</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="ai-verdict-box" class="hidden bq-card-elevated rounded-3xl p-5 sm:p-6 border-2 border-[#12A382] space-y-4 animate-panel">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-[#E7F5EE] dark:bg-emerald-500/20 text-[11px] font-extrabold text-[#0F6A3B] dark:text-emerald-300">
+                ✨ AI Recommendation Ready
+              </span>
+              <span id="verdict-score" class="px-2.5 py-1 rounded-full bg-[#0F6A3B] text-white text-[11px] font-extrabold">
+                98% Match
+              </span>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#547264] dark:text-emerald-300/80">#1 Recommended Course</div>
+              <h4 id="verdict-best-course" class="font-display text-lg font-extrabold text-[#0F6A3B] dark:text-[#7BC143] mt-0.5">
+                --
+              </h4>
+              <p id="verdict-best-reason" class="text-xs text-[#2B463A] dark:text-emerald-100/90 mt-2 leading-relaxed">
+                --
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#DCE6E2] dark:border-emerald-500/20">
+              <div class="text-[11px] font-bold text-[#0F6A3B] dark:text-emerald-300 mb-1">Runner-Up Courses:</div>
+              <div id="verdict-runners" class="text-xs font-semibold text-[#2B463A] dark:text-emerald-100">--</div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-500/30">
+              <div class="text-[11px] font-extrabold text-amber-800 dark:text-amber-300 mb-1">⚠️ Hold Off Initially:</div>
+              <div id="verdict-avoid" class="text-xs text-amber-900 dark:text-amber-100/90 leading-relaxed">--</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button
+                type="button"
+                onclick="sendProfileToCounselor()"
+                class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#0F6A3B] to-[#12A382] hover:opacity-95 text-white text-xs font-extrabold shadow-sm cursor-pointer transition"
+              >
+                💬 Discuss in AI Coach
+              </button>
+              <button
+                type="button"
+                onclick="switchTab('roadmap')"
+                class="px-3.5 py-2.5 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-extrabold hover:border-[#12A382] cursor-pointer transition"
+              >
+                🗺️ Admission Steps
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: AI COACH ==================== -->
+    <section id="tab-counselor" class="hidden space-y-6 animate-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bq-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-white p-1.5 border border-[#D4E3DC] flex items-center justify-center shrink-0 shadow-sm">
+                <div class="bq-logo-slot w-full h-full flex items-center justify-center"></div>
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#12A382] animate-pulse"></span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#12A382]">Live Gemini AI</span>
+                </div>
+                <h2 class="font-display text-base font-extrabold text-[#0D261B] dark:text-white">Bano Qabil AI Coach</h2>
+              </div>
+            </div>
+
+            <p class="text-xs text-[#547264] dark:text-emerald-200/80 leading-relaxed">
+              Converse naturally in <strong>English, Urdu, Roman Urdu, Sindhi, or any language</strong>. Get personalized course matching and exact admission answers.
+            </p>
+
+            <div class="space-y-2 pt-1">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#547264] dark:text-emerald-300/75">Quick Questions</div>
+              <button onclick="askQuickQuestion('Ask my info first (passion, level, goal, time range, dream) so you can recommend my best Bano Qabil course.')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#DCE6E2] dark:border-emerald-500/25 text-xs font-semibold hover:border-[#12A382] hover:bg-[#E7F5EE] dark:hover:bg-emerald-900/40 transition cursor-pointer">
+                🎯 Help me choose the right course
+              </button>
+              <button onclick="askQuickQuestion('How do I register online and enroll in Bano Qabil?')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#DCE6E2] dark:border-emerald-500/25 text-xs font-semibold hover:border-[#12A382] hover:bg-[#E7F5EE] dark:hover:bg-emerald-900/40 transition cursor-pointer">
+                📝 How to register &amp; enroll?
+              </button>
+              <button onclick="askQuickQuestion('How do I generate and verify my Bano Qabil fee slip / challan?')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#DCE6E2] dark:border-emerald-500/25 text-xs font-semibold hover:border-[#12A382] hover:bg-[#E7F5EE] dark:hover:bg-emerald-900/40 transition cursor-pointer">
+                🧾 How to generate my Fee Slip?
+              </button>
+              <button onclick="askQuickQuestion('Where is the Entry Test held, what is the test pattern, and how will I get my Admit Card?')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#DCE6E2] dark:border-emerald-500/25 text-xs font-semibold hover:border-[#12A382] hover:bg-[#E7F5EE] dark:hover:bg-emerald-900/40 transition cursor-pointer">
+                ✍️ Entry Test venue &amp; Admit Card
+              </button>
+              <button onclick="askQuickQuestion('Where do I go for the Campus Interview and how will I be notified?')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#DCE6E2] dark:border-emerald-500/25 text-xs font-semibold hover:border-[#12A382] hover:bg-[#E7F5EE] dark:hover:bg-emerald-900/40 transition cursor-pointer">
+                🎙️ Campus Interview details
+              </button>
+              <button onclick="askQuickQuestion('Mujhe Roman Urdu mein batayein ke beginners ke liye kaunsa course best hai aur kaunsa abhi nahi lena chahiye?')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#DCE6E2] dark:border-emerald-500/25 text-xs font-semibold hover:border-[#12A382] hover:bg-[#E7F5EE] dark:hover:bg-emerald-900/40 transition cursor-pointer">
+                🇵🇰 Roman Urdu mein course guide karein
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 bq-card-elevated rounded-3xl overflow-hidden flex flex-col h-[600px] sm:h-[640px]">
+          <div class="px-5 py-3.5 bg-gradient-to-r from-[#0F6A3B] to-[#12A382] text-white flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#7BC143] ring-4 ring-white/20"></span>
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold tracking-tight">Multilingual AI Career &amp; Admission Coach</div>
+                <div class="text-[10px] text-emerald-100 font-medium">Powered by Gemini • Replies in your language</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="resetChat()"
+              class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold transition cursor-pointer"
+            >
+              ↺ New Chat
+            </button>
+          </div>
+
+          <div id="chat-messages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4 bg-[#FAFDFC] dark:bg-[#061810]"></div>
+
+          <form onsubmit="handleChatSubmit(event)" class="p-3.5 sm:p-4 bg-white dark:bg-[#081F15] border-t border-[#DCE6E2] dark:border-emerald-500/20 flex items-center gap-2.5">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ask in English, Urdu, Roman Urdu, or any language..."
+              class="flex-1 px-4 py-3 rounded-2xl bg-[#F4F8F6] dark:bg-emerald-950/80 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs sm:text-sm focus:outline-none focus:border-[#0F6A3B] dark:focus:border-[#7BC143]"
+            />
+            <button
+              id="chat-send-btn"
+              type="submit"
+              class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#0F6A3B] to-[#12A382] hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-[#0F6A3B]/20 transition cursor-pointer shrink-0"
+            >
+              Send ➤
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ALL 16 COURSES ==================== -->
+    <section id="tab-courses" class="hidden space-y-6 animate-panel">
+      <div class="bq-card rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#E7F5EE] dark:bg-emerald-500/20 text-[11px] font-extrabold text-[#0F6A3B] dark:text-emerald-300 mb-1.5">
+            100% Tuition-Free Youth Program
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0D261B] dark:text-white">All 16 Official Bano Qabil Courses</h2>
+          <p class="text-xs sm:text-sm text-[#547264] dark:text-emerald-300/80 mt-1">
+            Compare eligibility, ideal candidate fit, and career outcomes across all 4 official faculties.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="course-filter-buttons">
+          <button type="button" data-filter="all" onclick="filterCourses('all', this)" class="course-filter-btn nav-pill-active px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">All (16)</button>
+          <button type="button" data-filter="Tech & Code" onclick="filterCourses('Tech & Code', this)" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F4F8F6] dark:bg-emerald-950 border border-[#DCE6E2] dark:border-emerald-500/25 cursor-pointer">Tech &amp; Code</button>
+          <button type="button" data-filter="Creative" onclick="filterCourses('Creative', this)" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F4F8F6] dark:bg-emerald-950 border border-[#DCE6E2] dark:border-emerald-500/25 cursor-pointer">Creative</button>
+          <button type="button" data-filter="Marketing & E-Commerce" onclick="filterCourses('Marketing & E-Commerce', this)" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F4F8F6] dark:bg-emerald-950 border border-[#DCE6E2] dark:border-emerald-500/25 cursor-pointer">Marketing &amp; E-Com</button>
+          <button type="button" data-filter="Foundation" onclick="filterCourses('Foundation', this)" class="course-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F4F8F6] dark:bg-emerald-950 border border-[#DCE6E2] dark:border-emerald-500/25 cursor-pointer">Foundation</button>
+        </div>
+      </div>
+
+      <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: ADMISSION ROADMAP ==================== -->
+    <section id="tab-roadmap" class="hidden space-y-6 animate-panel">
+      <div class="bq-card rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#E7F5EE] dark:bg-emerald-500/20 text-[11px] font-extrabold text-[#0F6A3B] dark:text-emerald-300 mb-1.5">
+            Step-by-Step Admission Guide
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0D261B] dark:text-white">5-Stage Bano Qabil Admission Journey</h2>
+          <p class="text-xs sm:text-sm text-[#547264] dark:text-emerald-300/80 mt-1">
+            Check off each milestone as you move from online registration to final class enrollment.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="resetAdmissionTracker()"
+          class="px-4 py-2.5 rounded-xl bg-[#F4F8F6] dark:bg-emerald-950 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-bold hover:border-[#12A382] transition cursor-pointer shrink-0"
+        >
+          ↺ Reset Progress
+        </button>
+      </div>
+
+      <div id="roadmap-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 5: MY ACCOUNT ==================== -->
+    <section id="tab-profile" class="hidden space-y-6 animate-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bq-id-card-bg rounded-3xl p-6 text-white shadow-xl shadow-[#0F6A3B]/20 space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
+                  <div class="bq-logo-slot w-full h-full flex items-center justify-center"></div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-200">Student Identity Pass</div>
+                  <div class="text-xs font-bold">Bano Qabil Youth Program</div>
+                </div>
+              </div>
+              <span id="id-portal-code" class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/25 text-[11px] font-extrabold tracking-wider">
+                BQ-2026-0000
+              </span>
+            </div>
+
+            <div class="flex items-center gap-4 pt-1">
+              <div id="id-card-avatar" class="w-16 h-16 rounded-2xl bg-white text-[#0F6A3B] font-extrabold text-xl flex items-center justify-center overflow-hidden border-2 border-white/60 shadow-md shrink-0">
+                BQ
+              </div>
+              <div class="min-w-0">
+                <div id="id-card-name" class="font-display text-lg font-extrabold truncate">Guest Student</div>
+                <div id="id-card-email" class="text-xs text-emerald-100/85 truncate">Not signed in yet</div>
+                <div class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-0.5 rounded-full bg-black/20 text-[10px] font-bold text-[#B8F27C]">
+                  <span>●</span> <span id="id-card-status">Account Ready</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-emerald-200/80">Matched / Target Track</div>
+                <div id="id-card-course" class="font-bold mt-0.5">Complete Career Profiler</div>
+              </div>
+              <button
+                type="button"
+                onclick="copyStudentSummary()"
+                class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-[11px] font-bold transition cursor-pointer shrink-0"
+              >
+                📋 Copy Info
+              </button>
+            </div>
+          </div>
+
+          <div class="bq-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-display font-extrabold text-sm text-[#0D261B] dark:text-white">Profile Picture</h4>
+                <p class="text-xs text-[#547264] dark:text-emerald-300/75 mt-0.5">Upload a photo after signing in to sync it across your ID card &amp; header.</p>
+              </div>
+              <input id="photo-upload-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                onclick="triggerPhotoUpload()"
+                class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0F6A3B] to-[#12A382] hover:opacity-95 text-white text-xs font-extrabold shadow-sm cursor-pointer transition"
+              >
+                📷 Upload Photo
+              </button>
+              <button
+                type="button"
+                onclick="removeProfilePhoto()"
+                class="px-3.5 py-2.5 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-bold hover:border-rose-400 cursor-pointer transition"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bq-card-elevated rounded-3xl p-5 sm:p-7 space-y-6">
+          <div id="auth-view-panel" class="space-y-6">
+            <div class="flex items-center justify-between gap-2 border-b border-[#E6EFEA] dark:border-emerald-500/20 pb-4">
+              <div>
+                <h3 class="font-display text-lg font-extrabold text-[#0D261B] dark:text-white">Student Account Access</h3>
+                <p class="text-xs text-[#547264] dark:text-emerald-300/75 mt-0.5">
+                  Create an account with just <strong>Name, Email &amp; Password</strong>, or sign in from any device anytime.
+                </p>
+              </div>
+              <div class="flex rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 p-1 border border-[#DCE6E2] dark:border-emerald-500/25 shrink-0">
+                <button id="auth-tab-register" type="button" onclick="switchAuthMode('register')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold nav-pill-active cursor-pointer">
+                  Create Account
+                </button>
+                <button id="auth-tab-login" type="button" onclick="switchAuthMode('login')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                  Sign In
+                </button>
+              </div>
+            </div>
+
+            <form id="register-account-form" onsubmit="handleCreateAccount(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5 text-[#0D261B] dark:text-emerald-100">Full Name (Username)</label>
+                <input
+                  id="reg-name"
+                  type="text"
+                  required
+                  placeholder="e.g., Ayesha Khan"
+                  class="w-full px-4 py-3 rounded-2xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-sm focus:outline-none focus:border-[#0F6A3B] dark:focus:border-[#7BC143]"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1.5 text-[#0D261B] dark:text-emerald-100">Email Address</label>
+                <input
+                  id="reg-email"
+                  type="email"
+                  required
+                  placeholder="ayesha.khan@example.com"
+                  class="w-full px-4 py-3 rounded-2xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-sm focus:outline-none focus:border-[#0F6A3B] dark:focus:border-[#7BC143]"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1.5 text-[#0D261B] dark:text-emerald-100">Create Password</label>
+                <input
+                  id="reg-password"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="Create a password (min. 4 characters)"
+                  class="w-full px-4 py-3 rounded-2xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-sm focus:outline-none focus:border-[#0F6A3B] dark:focus:border-[#7BC143]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0F6A3B] to-[#12A382] hover:opacity-95 text-white text-sm font-extrabold shadow-lg shadow-[#0F6A3B]/20 transition cursor-pointer"
+              >
+                ✨ Create Account &amp; Save Profile
+              </button>
+            </form>
+
+            <form id="login-account-form" onsubmit="handleLoginAccount(event)" class="hidden space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5 text-[#0D261B] dark:text-emerald-100">Username (Full Name) or Email</label>
+                <input
+                  id="login-identifier"
+                  type="text"
+                  required
+                  placeholder="Enter your Name or Email"
+                  class="w-full px-4 py-3 rounded-2xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-sm focus:outline-none focus:border-[#0F6A3B] dark:focus:border-[#7BC143]"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1.5 text-[#0D261B] dark:text-emerald-100">Password</label>
+                <input
+                  id="login-password"
+                  type="password"
+                  required
+                  placeholder="Enter your password"
+                  class="w-full px-4 py-3 rounded-2xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-sm focus:outline-none focus:border-[#0F6A3B] dark:focus:border-[#7BC143]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0F6A3B] to-[#12A382] hover:opacity-95 text-white text-sm font-extrabold shadow-lg shadow-[#0F6A3B]/20 transition cursor-pointer"
+              >
+                🔐 Sign In to Account
+              </button>
+            </form>
+          </div>
+
+          <div id="logged-in-panel" class="hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E6EFEA] dark:border-emerald-500/20">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E7F5EE] dark:bg-emerald-500/20 text-[11px] font-extrabold text-[#0F6A3B] dark:text-emerald-300">
+                  <span>✓</span> Active Account
+                </span>
+                <h3 class="font-display text-lg font-extrabold text-[#0D261B] dark:text-white mt-1">Manage Your Account</h3>
+              </div>
+
+              <button
+                type="button"
+                onclick="handleLogoutAccount()"
+                class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold hover:bg-rose-100 transition cursor-pointer"
+              >
+                Sign Out
+              </button>
+            </div>
+
+            <form onsubmit="handleUpdateAccountDetails(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Full Name (Username)</label>
+                  <input
+                    id="edit-acc-name"
+                    type="text"
+                    required
+                    class="w-full px-4 py-2.5 rounded-xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-sm focus:outline-none focus:border-[#0F6A3B]"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Email Address</label>
+                  <input
+                    id="edit-acc-email"
+                    type="email"
+                    required
+                    class="w-full px-4 py-2.5 rounded-xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-sm focus:outline-none focus:border-[#0F6A3B]"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Password</label>
+                  <input
+                    id="edit-acc-password"
+                    type="text"
+                    required
+                    minlength="4"
+                    class="w-full px-4 py-2.5 rounded-xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-sm focus:outline-none focus:border-[#0F6A3B]"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Preferred Course</label>
+                  <select
+                    id="edit-acc-course"
+                    class="w-full px-4 py-2.5 rounded-xl bg-[#F7FAF9] dark:bg-emerald-950/70 border border-[#D4E3DC] dark:border-emerald-500/30 text-sm focus:outline-none focus:border-[#0F6A3B]"
+                  ></select>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#0F6A3B] to-[#12A382] hover:opacity-95 text-white text-xs font-extrabold shadow-md cursor-pointer transition"
+              >
+                💾 Save Account Changes
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeSettingsModal()">
+    <div class="bq-card-elevated w-full max-w-lg rounded-3xl p-6 space-y-5 max-h-[90vh] overflow-y-auto animate-panel">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#E6EFEA] dark:border-emerald-500/20">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white p-1.5 border border-[#D4E3DC] flex items-center justify-center shrink-0">
+            <div class="bq-logo-slot w-full h-full flex items-center justify-center"></div>
+          </div>
+          <div>
+            <h3 class="font-display text-base font-extrabold text-[#0D261B] dark:text-white">Portal Settings</h3>
+            <p class="text-[11px] text-[#547264] dark:text-emerald-300/75">Customize theme, AI Coach style, and brand logo</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 text-xs font-extrabold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-[#0F6A3B] dark:text-emerald-300">Appearance</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="setting-theme-light" onclick="setTheme('light')" class="p-3 rounded-2xl border border-[#DCE6E2] dark:border-emerald-500/25 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+            <span>☀️</span> White Mode
+          </button>
+          <button type="button" id="setting-theme-dark" onclick="setTheme('dark')" class="p-3 rounded-2xl border border-[#DCE6E2] dark:border-emerald-500/25 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+            <span>🌙</span> Dark Mode
+          </button>
+        </div>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#F4F8F6] dark:bg-emerald-950/70 border border-[#DCE6E2] dark:border-emerald-500/20 cursor-pointer">
+          <span class="text-xs font-bold">Compact Card Spacing</span>
+          <input id="setting-compact" type="checkbox" onchange="updateSettingFromUI()" class="w-4 h-4 accent-[#0F6A3B]" />
+        </label>
+
+        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#F4F8F6] dark:bg-emerald-950/70 border border-[#DCE6E2] dark:border-emerald-500/20 cursor-pointer">
+          <span class="text-xs font-bold">UI Sound Feedback</span>
+          <input id="setting-sound" type="checkbox" onchange="updateSettingFromUI()" class="w-4 h-4 accent-[#0F6A3B]" />
+        </label>
+      </div>
+
+      <div class="space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-[#0F6A3B] dark:text-emerald-300">AI Coach &amp; Sync</div>
+        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#F4F8F6] dark:bg-emerald-950/70 border border-[#DCE6E2] dark:border-emerald-500/20 cursor-pointer">
+          <span class="text-xs font-bold">Auto-Sync Student Profile with AI Coach</span>
+          <input id="setting-autosync" type="checkbox" onchange="updateSettingFromUI()" class="w-4 h-4 accent-[#0F6A3B]" />
+        </label>
+
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#F4F8F6] dark:bg-emerald-950/70 border border-[#DCE6E2] dark:border-emerald-500/20">
+          <span class="text-xs font-bold">AI Response Detail</span>
+          <select id="setting-ai-style" onchange="updateSettingFromUI()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-emerald-900 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-bold">
+            <option value="detailed">Detailed &amp; Structured</option>
+            <option value="concise">Concise &amp; Direct</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-[#0F6A3B] dark:text-emerald-300">Custom Brand Emblem</div>
+        <input id="custom-logo-input" type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)" />
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="document.getElementById('custom-logo-input').click()" class="px-3.5 py-2 rounded-xl bg-[#0F6A3B] text-white text-xs font-bold cursor-pointer">
+            Upload Custom Logo
+          </button>
+          <button type="button" onclick="resetCustomLogo()" class="px-3.5 py-2 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-bold cursor-pointer">
+            Use Official Vector
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[#E6EFEA] dark:border-emerald-500/20 flex items-center justify-between gap-2">
+        <button type="button" onclick="clearAllLocalData()" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30 text-xs font-bold cursor-pointer">
+          Reset All Portal Data
+        </button>
+        <button type="button" onclick="closeSettingsModal()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#0F6A3B] to-[#12A382] text-white text-xs font-extrabold cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl bg-[#0D261B] dark:bg-white text-white dark:text-[#0D261B] text-xs font-bold shadow-2xl border border-[#12A382]/40">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    const STORAGE_KEYS = {
+      ACCOUNTS: 'bq_accounts_v1',
+      ACTIVE_USER_ID: 'bq_active_user_id_v1',
+      PROFILE: 'bq_student_profile_v1',
+      SETTINGS: 'bq_app_settings_v1',
+      ROADMAP: 'bq_roadmap_progress_v1',
+      CUSTOM_LOGO: 'bq_custom_logo_v1'
+    };
+
+    const defaultSettings = {
+      theme: 'light',
+      compactMode: false,
+      soundEnabled: true,
+      autoSyncProfile: true,
+      aiResponseStyle: 'detailed'
+    };
+
+    function generatePortalId() {
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      return `BQ-2026-${randomNum}`;
+    }
+
+    let appSettings = { ...defaultSettings };
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    let studentProfile = {
+      portalId: generatePortalId(),
+      shauq: '',
+      level: '',
+      goal: '',
+      range: '',
+      dream: '',
+      recommendedCourse: '',
+      avoidCoursesText: ''
+    };
+
+    let activeAccount = null;
+    let roadmapCompleted = [true, false, false, false, false];
+    let chatConversationHistory = [];
+    let isAiGenerating = false;
+
+    const OFFICIAL_BQ_SVG = `
+      <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bano Qabil Official Logo">
+        <defs>
+          <mask id="bqCrescentMask">
+            <rect x="0" y="0" width="320" height="320" fill="#FFFFFF" />
+            <rect x="148" y="54" width="66" height="104" rx="8" fill="#000000" />
+            <rect x="124" y="92" width="142" height="118" rx="10" fill="#000000" />
+          </mask>
+        </defs>
+        <path
+          d="M 134 25 A 118 118 0 1 0 284 198 A 96 96 0 1 1 134 25 Z"
+          fill="#116A39"
+          mask="url(#bqCrescentMask)"
+        />
+        <polygon
+          points="242,61 251,78 269,71 259,87 274,99 255,97 248,114 244,96 226,93 241,83"
+          fill="#8CC63F"
+        />
+        <g fill="#0FA68B">
+          <path d="M 152 60 Q 152 52 160 52 L 165 52 L 165 148 L 195 148 L 195 150 L 152 150 Z" />
+          <path d="M 176 118 L 210 118 L 210 150 L 176 150 Z M 189 130 L 189 138 L 197 138 L 197 130 Z" />
+          <circle cx="186" cy="107" r="7" />
+          <circle cx="201" cy="107" r="7" />
+          <path d="M 130 98 Q 130 91 137 91 L 143 91 L 143 176 L 151 176 L 151 157 L 164 157 L 164 176 Q 164 189 151 189 L 13 189 L 13 176 Q 13 163 26 163 L 40 163 L 30 176 L 130 176 Z" />
+          <path d="M 170 157 L 204 157 L 204 186 Q 204 203 186 203 L 176 203 L 188 189 L 170 189 Z M 183 169 L 183 176 L 191 176 L 191 169 Z" />
+          <path d="M 204 176 L 219 176 L 219 157 L 232 157 L 232 176 L 248 176 L 248 164 Q 248 157 255 157 L 261 157 L 261 176 Q 261 189 248 189 L 204 189 Z" />
+          <circle cx="226" cy="145" r="7" />
+          <circle cx="155" cy="200" r="7" />
+          <circle cx="252" cy="200" r="7" />
+        </g>
+        <text
+          x="136"
+          y="220"
+          textAnchor="end"
+          fill="#111814"
+          fontSize="21"
+          fontWeight="800"
+          fontFamily="serif"
+          direction="rtl"
+        >
+          اپنی دُنیا آپ پیدا کر
+        </text>
+      </svg>
+    `;
+
+    function renderAllBanoQabilLogos() {
+      const customLogo = localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO);
+      const markup = customLogo
+        ? `<img src="${customLogo}" alt="Bano Qabil Logo" class="w-full h-full object-contain" />`
+        : OFFICIAL_BQ_SVG;
+
+      document.querySelectorAll('.bq-logo-slot').forEach((slot) => {
+        slot.innerHTML = markup;
+      });
+    }
+
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        resizeImageDataUrl(reader.result, 256, (resized) => {
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_LOGO, resized);
+          renderAllBanoQabilLogos();
+          showToast('Custom logo updated.');
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomLogo() {
+      localStorage.removeItem(STORAGE_KEYS.CUSTOM_LOGO);
+      renderAllBanoQabilLogos();
+      showToast('Restored official Bano Qabil vector emblem.');
+    }
+
+    const coursesDatabase = [
+      {
+        id: 'web-dev',
+        name: 'Web Development',
+        faculty: 'Tech & Code',
+        levelTag: 'Beginner to Intermediate',
+        duration: '3 Months',
+        bestFor: 'Students who want to build websites and start freelance or junior front-end/web roles.',
+        notIdealFor: 'Complete beginners who cannot commit at least 2 hours of daily coding practice.',
+        career: 'Junior Web Developer, WordPress/Frontend Freelancer'
+      },
+      {
+        id: 'app-dev',
+        name: 'Mobile App Development',
+        faculty: 'Tech & Code',
+        levelTag: 'Intermediate',
+        duration: '3 Months',
+        bestFor: 'Learners with basic programming logic and 3–4 hours daily who want to build mobile apps.',
+        notIdealFor: 'Absolute beginners with zero computer/logic background or tight daily schedules.',
+        career: 'Mobile App Developer, App Freelancer'
+      },
+      {
+        id: 'python-ai',
+        name: 'Python & AI Foundations',
+        faculty: 'Tech & Code',
+        levelTag: 'Basic to Intermediate',
+        duration: '3 Months',
+        bestFor: 'Analytical students interested in Python scripting, automation, data, and AI tools.',
+        notIdealFor: 'Students seeking quick non-coding marketing or purely visual design work.',
+        career: 'Python Developer, AI Automation Assistant'
+      },
+      {
+        id: 'full-stack',
+        name: 'Full-Stack Software Engineering',
+        faculty: 'Tech & Code',
+        levelTag: 'Intermediate',
+        duration: '3 Months',
+        bestFor: 'Dedicated learners with 4+ hours daily aiming for software house or full-stack roles.',
+        notIdealFor: 'Students with only 1 hour a day or no prior familiarity with code/web basics.',
+        career: 'Full-Stack Developer, Associate Software Engineer'
+      },
+      {
+        id: 'cyber-sec',
+        name: 'Cybersecurity & Networking',
+        faculty: 'Tech & Code',
+        levelTag: 'Basic to Intermediate',
+        duration: '3 Months',
+        bestFor: 'Tech-curious learners interested in network security, systems, and ethical defense.',
+        notIdealFor: 'Learners who dislike troubleshooting technical systems and command-line tools.',
+        career: 'SOC Analyst Trainee, Network Support Specialist'
+      },
+      {
+        id: 'graphic-design',
+        name: 'Graphic Designing',
+        faculty: 'Creative',
+        levelTag: 'Beginner Friendly',
+        duration: '3 Months',
+        bestFor: 'Visual learners who want fast freelance opportunities in logos, social posts, and branding.',
+        notIdealFor: 'Students who prefer backend coding, spreadsheets, or data analysis.',
+        career: 'Graphic Designer, Brand Identity Freelancer'
+      },
+      {
+        id: 'ui-ux',
+        name: 'UI / UX Design',
+        faculty: 'Creative',
+        levelTag: 'Beginner to Intermediate',
+        duration: '3 Months',
+        bestFor: 'Design-minded students who enjoy user research, wireframing, and modern app/web interfaces.',
+        notIdealFor: 'Learners looking for heavy coding or raw video/motion production.',
+        career: 'UI/UX Designer, Product Design Intern'
+      },
+      {
+        id: 'video-editing',
+        name: 'Video Editing & Motion Graphics',
+        faculty: 'Creative',
+        levelTag: 'Beginner Friendly',
+        duration: '3 Months',
+        bestFor: 'Creators who enjoy storytelling, pacing, YouTube/Reels editing, and motion effects.',
+        notIdealFor: 'Students whose PC/system cannot handle video timeline previews or who dislike editing.',
+        career: 'Video Editor, Motion Graphics Freelancer'
+      },
+      {
+        id: '3d-animation',
+        name: '3D Animation & Visualization',
+        faculty: 'Creative',
+        levelTag: 'Basic to Intermediate',
+        duration: '3 Months',
+        bestFor: 'Patient visual creators with good hardware who want to craft 3D models and scenes.',
+        notIdealFor: 'Students with very low-spec devices or less than 2 hours of daily practice.',
+        career: '3D Artist, Architectural/Product Visualizer'
+      },
+      {
+        id: 'digital-marketing',
+        name: 'Digital Marketing',
+        faculty: 'Marketing & E-Commerce',
+        levelTag: 'Beginner Friendly',
+        duration: '3 Months',
+        bestFor: 'Communicators interested in social media campaigns, paid ads, and online brand growth.',
+        notIdealFor: 'Students who prefer solitary coding or deep software engineering.',
+        career: 'Digital Marketer, Social Media & Ads Specialist'
+      },
+      {
+        id: 'seo-content',
+        name: 'SEO & Content Strategy',
+        faculty: 'Marketing & E-Commerce',
+        levelTag: 'Beginner Friendly',
+        duration: '3 Months',
+        bestFor: 'Writers and researchers who want organic search growth, blog strategy, and client retainers.',
+        notIdealFor: 'Learners who dislike reading, writing, and keyword/analytics research.',
+        career: 'SEO Specialist, Content Strategist'
+      },
+      {
+        id: 'ecommerce-amazon',
+        name: 'E-Commerce & Amazon / Shopify',
+        faculty: 'Marketing & E-Commerce',
+        levelTag: 'Beginner Friendly',
+        duration: '3 Months',
+        bestFor: 'Entrepreneurs and freelancers aiming to launch or manage online stores and product listings.',
+        notIdealFor: 'Students looking for purely software coding or graphic illustration.',
+        career: 'E-Commerce Virtual Assistant, Store Manager'
+      },
+      {
+        id: 'freelancing-bd',
+        name: 'Freelancing & Client Growth',
+        faculty: 'Marketing & E-Commerce',
+        levelTag: 'All Levels',
+        duration: '3 Months',
+        bestFor: 'Students who already have a skill or want structured client outreach, proposals, and delivery.',
+        notIdealFor: 'Learners unwilling to practice communication and portfolio building consistently.',
+        career: 'Independent Freelancer, Client Acquisition Specialist'
+      },
+      {
+        id: 'office-it',
+        name: 'Office IT & Productivity',
+        faculty: 'Foundation',
+        levelTag: 'Absolute Beginner',
+        duration: '3 Months',
+        bestFor: 'First-time computer users needing confidence in Word, Excel, PowerPoint, and office tasks.',
+        notIdealFor: 'Intermediate developers who already master spreadsheets and office suites.',
+        career: 'Office Administrator, Data Entry & Operations Coordinator'
+      },
+      {
+        id: 'data-analytics',
+        name: 'Data Analytics & Excel/BI',
+        faculty: 'Foundation',
+        levelTag: 'Basic to Intermediate',
+        duration: '3 Months',
+        bestFor: 'Detail-oriented learners who like numbers, spreadsheets, dashboards, and business insights.',
+        notIdealFor: 'Students who want purely artistic/visual design without data work.',
+        career: 'Junior Data Analyst, Reporting Executive'
+      },
+      {
+        id: 'business-comm',
+        name: 'Business English & Communication',
+        faculty: 'Foundation',
+        levelTag: 'All Levels',
+        duration: '3 Months',
+        bestFor: 'Students who want stronger spoken/written English for interviews, clients, and workplaces.',
+        notIdealFor: 'Learners seeking a standalone technical coding or design certification alone.',
+        career: 'Client Support Executive, Corporate Communication Ready'
+      }
+    ];
+
+    const admissionStages = [
+      {
+        step: 1,
+        title: 'Online Registration & Profile Submission',
+        tag: 'Step 01 • Portal',
+        summary: 'Create your student account, select your preferred Bano Qabil campus/shift and course track, and submit accurate personal and academic details.',
+        tips: [
+          'Keep your CNIC/B-Form number, active mobile/WhatsApp number, and email ready.',
+          'Select a realistic course matching your current level and daily study time.'
+        ]
+      },
+      {
+        step: 2,
+        title: 'Fee Slip / Challan Generation & Verification',
+        tag: 'Step 02 • Challan',
+        summary: 'Generate your official fee slip/challan from the student portal or registration confirmation, pay within the deadline, and keep proof of payment.',
+        tips: [
+          'Download or screenshot your generated challan immediately after registration.',
+          'Verify payment confirmation status before the test date so your roll number/admit card issues smoothly.'
+        ]
+      },
+      {
+        step: 3,
+        title: 'Entry Test & Admit Card',
+        tag: 'Step 03 • Assessment',
+        summary: 'Receive your test schedule, venue/campus details, and admit card via email, WhatsApp, or portal announcement, then complete the aptitude/basic assessment.',
+        tips: [
+          'Arrive early at the designated Bano Qabil campus/test center with your CNIC/B-Form and admit card.',
+          'Focus on basic comprehension, logical thinking, and fundamental computer/English awareness.'
+        ]
+      },
+      {
+        step: 4,
+        title: 'Campus Interview & Selection',
+        tag: 'Step 04 • Interview',
+        summary: 'Shortlisted candidates are notified for an on-campus interview to verify motivation, commitment, and track suitability.',
+        tips: [
+          'Check official email, WhatsApp, and student portal updates regularly for interview call dates and venue.',
+          'Be clear about your career dream, daily practice hours, and why you chose your course.'
+        ]
+      },
+      {
+        step: 5,
+        title: 'Final Enrollment & Orientation',
+        tag: 'Step 05 • Classes',
+        summary: 'Once selected, complete final enrollment formalities, join your assigned batch/timings, and begin classes.',
+        tips: [
+          'Maintain strong attendance and complete weekly practical tasks from week one.',
+          'Build real portfolio projects to prepare for freelancing, internships, or job placement.'
+        ]
+      }
+    ];
+
+    function playUiTone(type = 'click') {
+      if (!appSettings.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = type === 'success' ? 660 : 480;
+        gain.gain.setValueAtTime(0.03, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+      } catch (e) {
+        // Ignore audio context restrictions
+      }
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-message');
+      if (!box || !msgEl) return;
+      msgEl.textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(window._bqToastTimer);
+      window._bqToastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function loadPersistedState() {
+      try {
+        const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || 'null');
+        if (savedSettings) {
+          appSettings = { ...defaultSettings, ...savedSettings };
+        }
+
+        const savedProfile = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE) || 'null');
+        if (savedProfile) {
+          studentProfile = { ...studentProfile, ...savedProfile };
+        }
+
+        const savedRoadmap = JSON.parse(localStorage.getItem(STORAGE_KEYS.ROADMAP) || 'null');
+        if (Array.isArray(savedRoadmap) && savedRoadmap.length === 5) {
+          roadmapCompleted = savedRoadmap;
+        }
+
+        const activeId = localStorage.getItem(STORAGE_KEYS.ACTIVE_USER_ID);
+        const accounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACCOUNTS) || '[]');
+        if (activeId && Array.isArray(accounts)) {
+          const found = accounts.find((acc) => acc.id === activeId);
+          if (found) {
+            activeAccount = found;
+          }
+        }
+      } catch (err) {
+        console.warn('Error loading persisted state:', err);
+      }
+    }
+
+    function persistProfile() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(studentProfile));
+      } catch (err) {
+        console.warn('Could not save profile:', err);
+      }
+    }
+
+    function applySettingsToUI() {
+      const htmlEl = document.documentElement;
+      if (appSettings.theme === 'dark') {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+
+      const iconEl = document.getElementById('theme-toggle-icon');
+      if (iconEl) {
+        iconEl.textContent = appSettings.theme === 'dark' ? '☀️' : '🌙';
+      }
+
+      document.body.classList.toggle('compact-mode', Boolean(appSettings.compactMode));
+
+      const compactInput = document.getElementById('setting-compact');
+      const soundInput = document.getElementById('setting-sound');
+      const autosyncInput = document.getElementById('setting-autosync');
+      const aiStyleSelect = document.getElementById('setting-ai-style');
+      const lightBtn = document.getElementById('setting-theme-light');
+      const darkBtn = document.getElementById('setting-theme-dark');
+
+      if (compactInput) compactInput.checked = Boolean(appSettings.compactMode);
+      if (soundInput) soundInput.checked = Boolean(appSettings.soundEnabled);
+      if (autosyncInput) autosyncInput.checked = Boolean(appSettings.autoSyncProfile);
+      if (aiStyleSelect) aiStyleSelect.value = appSettings.aiResponseStyle || 'detailed';
+
+      if (lightBtn && darkBtn) {
+        if (appSettings.theme === 'light') {
+          lightBtn.classList.add('nav-pill-active');
+          darkBtn.classList.remove('nav-pill-active');
+        } else {
+          darkBtn.classList.add('nav-pill-active');
+          lightBtn.classList.remove('nav-pill-active');
+        }
+      }
+    }
+
+    function setTheme(theme) {
+      appSettings.theme = theme === 'dark' ? 'dark' : 'light';
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
+      applySettingsToUI();
+      playUiTone('click');
+    }
+
+    function toggleTheme() {
+      setTheme(appSettings.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    function openSettingsModal() {
+      applySettingsToUI();
+      document.getElementById('settings-modal')?.classList.remove('hidden');
+      playUiTone('click');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal')?.classList.add('hidden');
+    }
+
+    function updateSettingFromUI() {
+      appSettings.compactMode = Boolean(document.getElementById('setting-compact')?.checked);
+      appSettings.soundEnabled = Boolean(document.getElementById('setting-sound')?.checked);
+      appSettings.autoSyncProfile = Boolean(document.getElementById('setting-autosync')?.checked);
+      appSettings.aiResponseStyle = document.getElementById('setting-ai-style')?.value || 'detailed';
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
+      applySettingsToUI();
+      showToast('Settings saved.');
+    }
+
+    function clearAllLocalData() {
+      Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key));
+      activeAccount = null;
+      appSettings = { ...defaultSettings };
+      studentProfile = {
+        portalId: generatePortalId(),
+        shauq: '',
+        level: '',
+        goal: '',
+        range: '',
+        dream: '',
+        recommendedCourse: '',
+        avoidCoursesText: ''
+      };
+      roadmapCompleted = [true, false, false, false, false];
+      applySettingsToUI();
+      renderAllBanoQabilLogos();
+      restoreProfileToUI();
+      updateLiveProfileCard();
+      renderRoadmap();
+      resetChat();
+      closeSettingsModal();
+      showToast('All local portal data has been reset.');
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['profiler', 'counselor', 'courses', 'roadmap', 'profile'];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (panel) {
+          if (t === tabName) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        }
+        if (nav) {
+          if (t === tabName) {
+            nav.classList.add('nav-pill-active');
+          } else {
+            nav.classList.remove('nav-pill-active');
+          }
+        }
+      });
+      playUiTone('click');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const stepMeta = {
+      1: { label: 'Step 1 of 5 • Your Passion', pct: 20 },
+      2: { label: 'Step 2 of 5 • Current Skill Level', pct: 40 },
+      3: { label: 'Step 3 of 5 • Career Goal', pct: 60 },
+      4: { label: 'Step 4 of 5 • Daily Time Range', pct: 80 },
+      5: { label: 'Step 5 of 5 • Your Career Dream', pct: 100 }
+    };
+
+    function renderStepUI() {
+      for (let i = 1; i <= totalSteps; i++) {
+        const stepEl = document.getElementById(`profiler-step-${i}`);
+        if (stepEl) {
+          stepEl.classList.toggle('hidden', i !== currentStep);
+        }
+      }
+      const meta = stepMeta[currentStep] || stepMeta[1];
+      document.getElementById('step-label').textContent = meta.label;
+      document.getElementById('step-percent').textContent = `${meta.pct}%`;
+      document.getElementById('step-progress-bar').style.width = `${meta.pct}%`;
+
+      const prevBtn = document.getElementById('btn-prev-step');
+      const nextBtn = document.getElementById('btn-next-step');
+      const analyzeBtn = document.getElementById('btn-analyze-profile');
+
+      if (prevBtn) prevBtn.disabled = currentStep === 1;
+      if (currentStep === totalSteps) {
+        nextBtn?.classList.add('hidden');
+        analyzeBtn?.classList.remove('hidden');
+      } else {
+        nextBtn?.classList.remove('hidden');
+        analyzeBtn?.classList.add('hidden');
+      }
+    }
+
+    function changeStep(delta) {
+      const next = currentStep + delta;
+      if (next >= 1 && next <= totalSteps) {
+        currentStep = next;
+        renderStepUI();
+        playUiTone('click');
+      }
+    }
+
+    function selectOption(field, value, btnEl) {
+      studentProfile[field] = value;
+      persistProfile();
+      updateLiveProfileCard();
+      syncActiveAccountToCloud();
+
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('.option-card').forEach((card) => {
+          card.classList.remove('selected');
+        });
+        btnEl.classList.add('selected');
+      }
+      playUiTone('click');
+
+      if (currentStep < totalSteps) {
+        setTimeout(() => {
+          currentStep += 1;
+          renderStepUI();
+        }, 160);
+      }
+    }
+
+    function setDreamPreset(dreamText) {
+      studentProfile.dream = dreamText;
+      const input = document.getElementById('dream-input');
+      if (input) input.value = dreamText;
+      persistProfile();
+      updateLiveProfileCard();
+      syncActiveAccountToCloud();
+      playUiTone('click');
+    }
+
+    function updateLiveProfileCard() {
+      document.getElementById('card-shauq').textContent = studentProfile.shauq || 'Not selected yet';
+      document.getElementById('card-level').textContent = studentProfile.level || 'Not selected yet';
+      document.getElementById('card-goal').textContent = studentProfile.goal || 'Not selected yet';
+      document.getElementById('card-range').textContent = studentProfile.range || 'Not selected yet';
+      document.getElementById('card-dream').textContent = studentProfile.dream || 'Not written yet';
+    }
+
+    function resetProfiler() {
+      studentProfile.shauq = '';
+      studentProfile.level = '';
+      studentProfile.goal = '';
+      studentProfile.range = '';
+      studentProfile.dream = '';
+      studentProfile.recommendedCourse = '';
+      studentProfile.avoidCoursesText = '';
+      currentStep = 1;
+
+      const dreamInput = document.getElementById('dream-input');
+      if (dreamInput) dreamInput.value = '';
+
+      document.querySelectorAll('.option-card.selected').forEach((el) => el.classList.remove('selected'));
+      document.getElementById('ai-verdict-box')?.classList.add('hidden');
+
+      renderStepUI();
+      updateLiveProfileCard();
+      persistProfile();
+      syncActiveAccountToCloud();
+      syncStudentIdCardUI();
+      showToast('Career Profiler reset.');
+    }
+
+    function computeCourseRecommendation() {
+      const shauq = studentProfile.shauq || 'Graphic Design, UI/UX & Video';
+      const level = studentProfile.level || 'Basic User (Comfortable with PC/Internet)';
+      const goal = studentProfile.goal || 'Start Online Freelancing Quickly';
+      const range = studentProfile.range || '2 to 4 Hours Daily (Balanced Focus)';
+
+      const isBeginner = level.includes('Absolute Beginner');
+      const isIntermediate = level.includes('Intermediate');
+      const isLightTime = range.includes('1 to 2 Hours');
+      const isHeavyTime = range.includes('4+ Hours');
+
+      let bestCourse = 'Web Development';
+      let matchScore = '96% Match';
+      let reason = '';
+      let runners = 'UI / UX Design, Graphic Designing';
+      let avoid = 'Avoid Full-Stack Software Engineering or Mobile App Development right now until you build steady daily coding practice.';
+
+      if (shauq.includes('Coding')) {
+        if (isBeginner) {
+          bestCourse = 'Office IT & Productivity';
+          matchScore = '94% Match';
+          reason = 'Because you are starting from zero computer experience, starting with Office IT & Productivity builds essential PC speed and confidence before jumping into programming.';
+          runners = 'Web Development, Graphic Designing';
+          avoid = 'Hold off on Full-Stack Software Engineering and Mobile App Development until you are comfortable with core computer tools and logic.';
+        } else if (isIntermediate && isHeavyTime) {
+          bestCourse = 'Full-Stack Software Engineering';
+          matchScore = '98% Match';
+          reason = 'Your intermediate readiness and 4+ hours daily schedule match the pace needed to build complete end-to-end web applications.';
+          runners = 'Mobile App Development, Python & AI Foundations';
+          avoid = 'Skip basic Office IT tracks—they are below your current technical level.';
+        } else if (goal.includes('Job') || !isLightTime) {
+          bestCourse = 'Web Development';
+          matchScore = '97% Match';
+          reason = 'Web Development offers a practical entry path into modern web projects, freelance gigs, and junior development roles.';
+          runners = 'Python & AI Foundations, Cybersecurity & Networking';
+          avoid = 'If your daily time is under 2 hours, avoid diving straight into Full-Stack Software Engineering initially.';
+        } else {
+          bestCourse = 'Python & AI Foundations';
+          matchScore = '95% Match';
+          reason = 'Python & AI Foundations is structured and approachable for steady daily progress toward automation and modern AI workflows.';
+          runners = 'Web Development, Data Analytics & Excel/BI';
+          avoid = 'Avoid heavy Full-Stack sprints while on a light 1–2 hour daily schedule.';
+        }
+      } else if (shauq.includes('Design')) {
+        if (goal.includes('Freelancing') && !isHeavyTime) {
+          bestCourse = 'Graphic Designing';
+          matchScore = '97% Match';
+          reason = 'Graphic Designing lets you build visual portfolio pieces quickly and start offering practical freelance design services.';
+          runners = 'UI / UX Design, Video Editing & Motion Graphics';
+          avoid = 'Avoid 3D Animation & Visualization if your device has limited graphics capability or you have under 2 hours daily.';
+        } else if (goal.includes('Software') || goal.includes('Job')) {
+          bestCourse = 'UI / UX Design';
+          matchScore = '96% Match';
+          reason = 'UI / UX Design blends visual craft with product thinking for web and mobile interfaces.';
+          runners = 'Graphic Designing, Video Editing & Motion Graphics';
+          avoid = 'Hold off on coding-heavy engineering tracks unless you want to write software logic.';
+        } else {
+          bestCourse = 'Video Editing & Motion Graphics';
+          matchScore = '96% Match';
+          reason = 'Video Editing & Motion Graphics matches creative storytelling and high demand across social media and content brands.';
+          runners = 'Graphic Designing, UI / UX Design';
+          avoid = 'Avoid 3D Animation until you have strong rendering hardware and consistent daily hours.';
+        }
+      } else if (shauq.includes('Marketing')) {
+        if (goal.includes('Business') || goal.includes('Brand')) {
+          bestCourse = 'E-Commerce & Amazon / Shopify';
+          matchScore = '98% Match';
+          reason = 'E-Commerce & Amazon / Shopify directly aligns with launching, managing, and scaling online stores and product catalogs.';
+          runners = 'Digital Marketing, Freelancing & Client Growth';
+          avoid = 'Avoid deep software coding tracks if your primary goal is running an e-commerce store.';
+        } else {
+          bestCourse = 'Digital Marketing';
+          matchScore = '97% Match';
+          reason = 'Digital Marketing builds practical skills in campaign setup, audience targeting, and online customer acquisition.';
+          runners = 'SEO & Content Strategy, E-Commerce & Amazon / Shopify';
+          avoid = 'Avoid Full-Stack Software Engineering unless you want to become a software programmer.';
+        }
+      } else {
+        if (isBeginner) {
+          bestCourse = 'Office IT & Productivity';
+          matchScore = '98% Match';
+          reason = 'Office IT & Productivity is the ideal foundation for building core computer, document, spreadsheet, and workplace skills.';
+          runners = 'Business English & Communication, Data Analytics & Excel/BI';
+          avoid = 'Avoid Mobile App Development or Full-Stack Software Engineering until your basic computer fluency is solid.';
+        } else {
+          bestCourse = 'Data Analytics & Excel/BI';
+          matchScore = '96% Match';
+          reason = 'Data Analytics & Excel/BI builds on your existing computer comfort to turn raw numbers into structured reports and insights.';
+          runners = 'Office IT & Productivity, Business English & Communication';
+          avoid = 'Avoid purely artistic animation courses if you prefer structured data and analytical work.';
+        }
+      }
+
+      return { bestCourse, matchScore, reason, runners, avoid };
+    }
+
+    function generateAiVerdict() {
+      const result = computeCourseRecommendation();
+      studentProfile.recommendedCourse = result.bestCourse;
+      studentProfile.avoidCoursesText = result.avoid;
+      persistProfile();
+      syncActiveAccountToCloud();
+      syncStudentIdCardUI();
+
+      document.getElementById('verdict-score').textContent = result.matchScore;
+      document.getElementById('verdict-best-course').textContent = result.bestCourse;
+      document.getElementById('verdict-best-reason').textContent = result.reason;
+      document.getElementById('verdict-runners').textContent = result.runners;
+      document.getElementById('verdict-avoid').textContent = result.avoid;
+      document.getElementById('ai-verdict-box').classList.remove('hidden');
+
+      playUiTone('success');
+      showToast(`Recommended: ${result.bestCourse}`);
+    }
+
+    function sendProfileToCounselor() {
+      switchTab('counselor');
+      const promptText = `Here is my student profile: Passion: ${studentProfile.shauq || 'Not set'}, Level: ${studentProfile.level || 'Not set'}, Goal: ${studentProfile.goal || 'Not set'}, Daily Time: ${studentProfile.range || 'Not set'}, Dream: ${studentProfile.dream || 'Not set'}, Recommended Course: ${studentProfile.recommendedCourse || 'Pending'}. Please give me personalized coaching and next admission steps.`;
+      askQuickQuestion(promptText);
+    }
+
+    function renderCoursesCatalog(filter = 'all') {
+      const grid = document.getElementById('courses-grid');
+      if (!grid) return;
+
+      const filtered = filter === 'all'
+        ? coursesDatabase
+        : coursesDatabase.filter((c) => c.faculty === filter);
+
+      grid.innerHTML = filtered.map((c) => `
+        <article class="bq-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#E7F5EE] dark:bg-emerald-500/20 text-[10px] font-extrabold uppercase tracking-wider text-[#0F6A3B] dark:text-emerald-300">
+                ${c.faculty}
+              </span>
+              <span class="text-[11px] font-bold text-[#547264] dark:text-emerald-300/75">
+                ${c.levelTag} • ${c.duration}
+              </span>
+            </div>
+
+            <h3 class="font-display text-base font-extrabold text-[#0D261B] dark:text-white">${c.name}</h3>
+
+            <div class="text-xs space-y-2">
+              <p class="text-[#2B463A] dark:text-emerald-100/90 leading-relaxed">
+                <strong class="text-[#0F6A3B] dark:text-[#7BC143]">Best For:</strong> ${c.bestFor}
+              </p>
+              <p class="text-amber-800 dark:text-amber-200/85 leading-relaxed">
+                <strong>Not Ideal For:</strong> ${c.notIdealFor}
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#E6EFEA] dark:border-emerald-500/15 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-[#547264] dark:text-emerald-300/80 truncate">
+              🎯 ${c.career}
+            </span>
+            <button
+              type="button"
+              onclick="selectCourseAndAskAI('${c.name.replace(/'/g, "\\'")}')"
+              class="px-3 py-1.5 rounded-xl bg-[#E7F5EE] dark:bg-emerald-500/20 hover:bg-[#0F6A3B] hover:text-white text-[#0F6A3B] dark:text-emerald-200 text-[11px] font-extrabold transition cursor-pointer shrink-0"
+            >
+              Ask AI
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterCourses(faculty, btnEl) {
+      document.querySelectorAll('.course-filter-btn').forEach((btn) => {
+        btn.classList.remove('nav-pill-active');
+      });
+      if (btnEl) btnEl.classList.add('nav-pill-active');
+      renderCoursesCatalog(faculty);
+      playUiTone('click');
+    }
+
+    function selectCourseAndAskAI(courseName) {
+      switchTab('counselor');
+      askQuickQuestion(`Tell me about the "${courseName}" course at Bano Qabil—who should join, who should avoid it, and how do I apply?`);
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmap-container');
+      if (!container) return;
+
+      container.innerHTML = admissionStages.map((stage, idx) => {
+        const done = Boolean(roadmapCompleted[idx]);
+        return `
+          <div class="bq-card rounded-3xl p-5 sm:p-6 transition ${done ? 'border-[#12A382]' : ''}">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="space-y-2 flex-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${done ? 'bg-[#0F6A3B] text-white' : 'bg-[#E7F5EE] dark:bg-emerald-500/20 text-[#0F6A3B] dark:text-emerald-300'}">
+                    ${stage.tag}
+                  </span>
+                  <span class="text-xs font-bold ${done ? 'text-[#0F6A3B] dark:text-[#7BC143]' : 'text-[#547264] dark:text-emerald-300/75'}">
+                    ${done ? '✓ Completed' : 'Pending'}
+                  </span>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-[#0D261B] dark:text-white">${stage.title}</h3>
+                <p class="text-xs sm:text-sm text-[#2B463A] dark:text-emerald-100/90 leading-relaxed">${stage.summary}</p>
+                <ul class="space-y-1 pt-1">
+                  ${stage.tips.map((tip) => `<li class="text-xs text-[#547264] dark:text-emerald-300/80">• ${tip}</li>`).join('')}
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                onclick="toggleRoadmapStage(${idx})"
+                class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer shrink-0 ${done ? 'bg-[#E7F5EE] dark:bg-emerald-500/20 text-[#0F6A3B] dark:text-emerald-200 border border-[#12A382]/40' : 'bg-gradient-to-r from-[#0F6A3B] to-[#12A382] text-white shadow-sm'}"
+              >
+                ${done ? '✓ Mark Incomplete' : 'Mark Complete'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleRoadmapStage(index) {
+      roadmapCompleted[index] = !roadmapCompleted[index];
+      localStorage.setItem(STORAGE_KEYS.ROADMAP, JSON.stringify(roadmapCompleted));
+      renderRoadmap();
+      playUiTone('click');
+    }
+
+    function resetAdmissionTracker() {
+      roadmapCompleted = [true, false, false, false, false];
+      localStorage.setItem(STORAGE_KEYS.ROADMAP, JSON.stringify(roadmapCompleted));
+      renderRoadmap();
+      showToast('Admission roadmap progress reset.');
+    }
+
+    function getInitials(name) {
+      if (!name) return 'BQ';
+      const parts = name.trim().split(/\s+/);
+      return parts.length >= 2
+        ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+        : parts[0].slice(0, 2).toUpperCase();
+    }
+
+    function syncStudentIdCardUI() {
+      const name = activeAccount?.name || 'Guest Student';
+      const email = activeAccount?.email || 'Not signed in yet';
+      const photo = activeAccount?.photo || '';
+      const course = activeAccount?.preferredCourse || studentProfile.recommendedCourse || 'Complete Career Profiler';
+
+      document.getElementById('id-portal-code').textContent = studentProfile.portalId || 'BQ-2026-0000';
+      document.getElementById('id-card-name').textContent = name;
+      document.getElementById('id-card-email').textContent = email;
+      document.getElementById('id-card-course').textContent = course;
+      document.getElementById('id-card-status').textContent = activeAccount ? 'Verified Account' : 'Guest Mode';
+
+      const idAvatar = document.getElementById('id-card-avatar');
+      const headerAvatar = document.getElementById('header-avatar-badge');
+      const headerName = document.getElementById('header-profile-name');
+
+      if (headerName) {
+        headerName.textContent = activeAccount ? activeAccount.name : 'Sign In / Account';
+      }
+
+      if (photo) {
+        if (idAvatar) idAvatar.innerHTML = `<img src="${photo}" alt="${name}" class="w-full h-full object-cover" />`;
+        if (headerAvatar) headerAvatar.innerHTML = `<img src="${photo}" alt="${name}" class="w-full h-full object-cover" />`;
+      } else {
+        const initials = getInitials(name);
+        if (idAvatar) idAvatar.textContent = initials;
+        if (headerAvatar) headerAvatar.textContent = initials;
+      }
+    }
+
+    function populateProfileCourseDropdown() {
+      const select = document.getElementById('edit-acc-course');
+      if (!select) return;
+      select.innerHTML = `<option value="">Select preferred course</option>` + coursesDatabase.map(
+        (c) => `<option value="${c.name}">${c.name} (${c.faculty})</option>`
+      ).join('');
+    }
+
+    function restoreProfileToUI() {
+      populateProfileCourseDropdown();
+      const authPanel = document.getElementById('auth-view-panel');
+      const loggedPanel = document.getElementById('logged-in-panel');
+
+      if (activeAccount) {
+        authPanel?.classList.add('hidden');
+        loggedPanel?.classList.remove('hidden');
+
+        document.getElementById('edit-acc-name').value = activeAccount.name || '';
+        document.getElementById('edit-acc-email').value = activeAccount.email || '';
+        document.getElementById('edit-acc-password').value = activeAccount.password || '';
+        document.getElementById('edit-acc-course').value = activeAccount.preferredCourse || studentProfile.recommendedCourse || '';
+      } else {
+        authPanel?.classList.remove('hidden');
+        loggedPanel?.classList.add('hidden');
+      }
+
+      syncStudentIdCardUI();
+    }
+
+    function switchAuthMode(mode) {
+      const regTab = document.getElementById('auth-tab-register');
+      const loginTab = document.getElementById('auth-tab-login');
+      const regForm = document.getElementById('register-account-form');
+      const loginForm = document.getElementById('login-account-form');
+
+      if (mode === 'login') {
+        loginTab?.classList.add('nav-pill-active');
+        regTab?.classList.remove('nav-pill-active');
+        loginForm?.classList.remove('hidden');
+        regForm?.classList.add('hidden');
+      } else {
+        regTab?.classList.add('nav-pill-active');
+        loginTab?.classList.remove('nav-pill-active');
+        regForm?.classList.remove('hidden');
+        loginForm?.classList.add('hidden');
+      }
+      playUiTone('click');
+    }
+
+    function getAllAccounts() {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACCOUNTS) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAllAccounts(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(list));
+      } catch (e) {
+        showToast('Storage quota reached. Try a smaller photo.');
+      }
+    }
+
+    function handleCreateAccount(event) {
+      event.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+
+      if (!name || !email || !password) return;
+
+      const accounts = getAllAccounts();
+      const existingIndex = accounts.findIndex((a) => a.email.toLowerCase() === email);
+
+      const newUser = {
+        id: existingIndex >= 0 ? accounts[existingIndex].id : 'usr_' + Date.now(),
+        name,
+        email,
+        password,
+        photo: existingIndex >= 0 ? accounts[existingIndex].photo || '' : '',
+        preferredCourse: studentProfile.recommendedCourse || '',
+        profileSnapshot: { ...studentProfile }
+      };
+
+      if (existingIndex >= 0) {
+        accounts[existingIndex] = newUser;
+      } else {
+        accounts.push(newUser);
+      }
+
+      saveAllAccounts(accounts);
+      activeAccount = newUser;
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_USER_ID, newUser.id);
+
+      restoreProfileToUI();
+      playUiTone('success');
+      showToast(`Welcome, ${newUser.name}! Account created.`);
+    }
+
+    function handleLoginAccount(event) {
+      event.preventDefault();
+      const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+
+      const accounts = getAllAccounts();
+      const match = accounts.find(
+        (a) => (a.email.toLowerCase() === identifier || a.name.toLowerCase() === identifier) && a.password === password
+      );
+
+      if (!match) {
+        showToast('Invalid name/email or password.');
+        return;
+      }
+
+      activeAccount = match;
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_USER_ID, match.id);
+
+      if (match.profileSnapshot) {
+        studentProfile = { ...studentProfile, ...match.profileSnapshot };
+        persistProfile();
+        updateLiveProfileCard();
+      }
+
+      restoreProfileToUI();
+      playUiTone('success');
+      showToast(`Signed in as ${match.name}.`);
+    }
+
+    function handleLogoutAccount() {
+      activeAccount = null;
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_USER_ID);
+      restoreProfileToUI();
+      playUiTone('click');
+      showToast('Signed out.');
+    }
+
+    function handleUpdateAccountDetails(event) {
+      event.preventDefault();
+      if (!activeAccount) return;
+
+      const name = document.getElementById('edit-acc-name').value.trim();
+      const email = document.getElementById('edit-acc-email').value.trim().toLowerCase();
+      const password = document.getElementById('edit-acc-password').value;
+      const preferredCourse = document.getElementById('edit-acc-course').value;
+
+      activeAccount.name = name;
+      activeAccount.email = email;
+      activeAccount.password = password;
+      activeAccount.preferredCourse = preferredCourse;
+      if (preferredCourse) {
+        studentProfile.recommendedCourse = preferredCourse;
+        persistProfile();
+      }
+
+      syncActiveAccountToCloud();
+      restoreProfileToUI();
+      playUiTone('success');
+      showToast('Account details updated.');
+    }
+
+    function syncActiveAccountToCloud() {
+      if (!activeAccount) return;
+      activeAccount.profileSnapshot = { ...studentProfile };
+      const accounts = getAllAccounts();
+      const idx = accounts.findIndex((a) => a.id === activeAccount.id);
+      if (idx >= 0) {
+        accounts[idx] = { ...activeAccount };
+        saveAllAccounts(accounts);
+      }
+    }
+
+    function triggerPhotoUpload() {
+      if (!activeAccount) {
+        showToast('Please create or sign in to an account first.');
+        return;
+      }
+      document.getElementById('photo-upload-input')?.click();
+    }
+
+    function resizeImageDataUrl(dataUrl, maxSize, callback) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width;
+        let h = img.height;
+        if (w > h && w > maxSize) {
+          h = Math.round((h * maxSize) / w);
+          w = maxSize;
+        } else if (h >= w && h > maxSize) {
+          w = Math.round((w * maxSize) / h);
+          h = maxSize;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        callback(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = dataUrl;
+    }
+
+    function handlePhotoUpload(event) {
+      if (!activeAccount) {
+        showToast('Please sign in first to upload a profile picture.');
+        return;
+      }
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        resizeImageDataUrl(reader.result, 240, (resizedDataUrl) => {
+          activeAccount.photo = resizedDataUrl;
+          syncActiveAccountToCloud();
+          syncStudentIdCardUI();
+          playUiTone('success');
+          showToast('Profile picture saved.');
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeProfilePhoto() {
+      if (!activeAccount) return;
+      activeAccount.photo = '';
+      syncActiveAccountToCloud();
+      syncStudentIdCardUI();
+      playUiTone('click');
+      showToast('Profile picture removed.');
+    }
+
+    function copyStudentSummary() {
+      const summary = [
+        `Bano Qabil Portal ID: ${studentProfile.portalId}`,
+        `Name: ${activeAccount?.name || 'Guest Student'}`,
+        `Email: ${activeAccount?.email || 'Not set'}`,
+        `Recommended Course: ${activeAccount?.preferredCourse || studentProfile.recommendedCourse || 'Pending'}`,
+        `Passion: ${studentProfile.shauq || 'Not set'}`,
+        `Level: ${studentProfile.level || 'Not set'}`,
+        `Daily Time: ${studentProfile.range || 'Not set'}`
+      ].join('\n');
+
+      const temp = document.createElement('textarea');
+      temp.value = summary;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Student info copied to clipboard.');
+    }
+
+    function appendChatBubble(role, text) {
+      const container = document.getElementById('chat-messages');
+      if (!container) return;
+
+      const isUser = role === 'user';
+      const wrapper = document.createElement('div');
+      wrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'} animate-panel`;
+
+      const bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-2xl rounded-br-sm bg-gradient-to-r from-[#0F6A3B] to-[#12A382] text-white text-xs sm:text-sm leading-relaxed shadow-md whitespace-pre-line'
+        : 'max-w-[88%] sm:max-w-[78%] px-4 py-3.5 rounded-2xl rounded-bl-sm bg-white dark:bg-[#0D261B] text-[#0D261B] dark:text-emerald-50 border border-[#DCE6E2] dark:border-emerald-500/25 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-line';
+
+      bubble.textContent = text;
+      wrapper.appendChild(bubble);
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+      return bubble;
+    }
+
+    function resetChat() {
+      chatConversationHistory = [];
+      const container = document.getElementById('chat-messages');
+      if (container) container.innerHTML = '';
+
+      const welcomeText =
+        "Assalam-o-Alaikum! I am your Bano Qabil AI Career & Admission Coach.\n\n" +
+        "I can chat with you in English, Urdu, Roman Urdu, Sindhi, or any language you prefer—just write in your language and I'll reply in kind.\n\n" +
+        "Tell me a little about yourself—your passion (shauq), current computer/skill level, goal, daily time range, and dream—or ask about registration, enrollment, fee slip, entry test, or campus interviews!";
+      appendChatBubble('model', welcomeText);
+    }
+
+    function buildCoachSystemPrompt() {
+      const courseListText = coursesDatabase
+        .map((c) => `- ${c.name} [${c.faculty} | ${c.levelTag}]: Best for: ${c.bestFor} | Not ideal for: ${c.notIdealFor}`)
+        .join('\n');
+
+      const profileContext = appSettings.autoSyncProfile
+        ? `\nCURRENT STUDENT SNAPSHOT:
+- Name: ${activeAccount?.name || 'Guest'}
+- Portal ID: ${studentProfile.portalId}
+- Passion: ${studentProfile.shauq || 'Not provided yet'}
+- Skill Level: ${studentProfile.level || 'Not provided yet'}
+- Goal: ${studentProfile.goal || 'Not provided yet'}
+- Daily Time Range: ${studentProfile.range || 'Not provided yet'}
+- Dream: ${studentProfile.dream || 'Not provided yet'}
+- Recommended Course: ${studentProfile.recommendedCourse || 'Not generated yet'}`
+        : '';
+
+      const styleInstruction = appSettings.aiResponseStyle === 'concise'
+        ? 'Keep answers crisp, clear, and well-structured without fluff.'
+        : 'Give warm, thorough, well-structured guidance with clear next steps.';
+
+      return `You are the official Bano Qabil AI Career & Admission Coach for Alkhidmat's Bano Qabil youth program.
+LANGUAGE RULE (CRITICAL): Always detect the language and script the user writes in (English, Roman Urdu, Urdu script, Sindhi, Arabic, etc.) and respond fluently and naturally in that exact same language. If the user switches languages mid-conversation, switch immediately to match them.
+${styleInstruction}
+
+COURSE RECOMMENDATION RULE:
+- If a student asks for course advice without sharing their background yet, first ask about their passion/interest, current skill/computer level, goal (freelancing, job, business, or foundation), daily available time, and career dream—or give an initial recommendation while explaining which courses fit best and which courses they should avoid initially based on time/skill mismatch.
+- Always be honest about fit vs. mismatch across all 16 official Bano Qabil courses:
+${courseListText}
+
+ADMISSION PROCESS KNOWLEDGE:
+1. Online Registration & Enrollment: Create account/portal profile, select campus/shift & course, submit details.
+2. Fee Slip / Challan: Generate fee slip/challan via portal/application steps, pay before deadline, and keep payment confirmation for admit card/enrollment verification.
+3. Entry Test: Admit card / test schedule & venue details are shared via email, WhatsApp, or portal announcement; bring CNIC/B-Form and admit card.
+4. Campus Interview: Shortlisted candidates are notified for an on-campus interview to verify motivation, schedule commitment, and course fit.
+5. Final Enrollment: Selected students complete enrollment formalities and join classes.
+${profileContext}`;
+    }
+
+    async function fetchGeminiCounselorReply(userText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: chatConversationHistory,
+        systemInstruction: {
+          parts: [{ text: buildCoachSystemPrompt() }]
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
+              await new Promise((r) => setTimeout(r, delays[attempt]));
+              continue;
+            }
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!replyText) {
+            throw new Error('Empty response from model');
+          }
+          return replyText.trim();
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise((r) => setTimeout(r, delays[attempt]));
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    async function askQuickQuestion(questionText) {
+      if (isAiGenerating) return;
+      isAiGenerating = true;
+      const sendBtn = document.getElementById('chat-send-btn');
+      if (sendBtn) sendBtn.disabled = true;
+
+      appendChatBubble('user', questionText);
+      chatConversationHistory.push({
+        role: 'user',
+        parts: [{ text: questionText }]
+      });
+
+      const thinkingBubble = appendChatBubble('model', 'Thinking...');
+      playUiTone('click');
+
+      try {
+        const aiReply = await fetchGeminiCounselorReply(questionText);
+        if (thinkingBubble) thinkingBubble.textContent = aiReply;
+        chatConversationHistory.push({
+          role: 'model',
+          parts: [{ text: aiReply }]
+        });
+      } catch (err) {
+        const fallback =
+          "I'm having trouble connecting to the live AI service right now. Meanwhile, you can use the **Career Profiler** tab to match your passion, skill level, and daily time against all **16 Bano Qabil courses**, or check the **Admission Roadmap** tab for step-by-step details on registration, fee slip, entry test, and interviews.";
+        if (thinkingBubble) thinkingBubble.textContent = fallback;
+      } finally {
+        isAiGenerating = false;
+        if (sendBtn) sendBtn.disabled = false;
+      }
+    }
+
+    function handleChatSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('chat-input');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text || isAiGenerating) return;
+      input.value = '';
+      askQuickQuestion(text);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      applySettingsToUI();
+      renderAllBanoQabilLogos();
+      renderStepUI();
+      updateLiveProfileCard();
+      renderCoursesCatalog('all');
+      renderRoadmap();
+      restoreProfileToUI();
+      resetChat();
+
+      const dreamInput = document.getElementById('dream-input');
+      if (dreamInput && studentProfile.dream) {
+        dreamInput.value = studentProfile.dream;
+      }
+    });
+  </script>
+</body>
+</html>
