@@ -1,0 +1,20 @@
+{
+"name": "Bano Qabil Student Portal & AI Career Coach",
+"short_name": "Bano Qabil",
+"description": "AI Career Coach, Student Account System, 5-Stage Admission Roadmap, and All 16 Official Bano Qabil Courses.",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait-primary",
+"background_color": "#F2F6F4",
+"theme_color": "#0F6A3B",
+"categories": ["education", "productivity"],
+"icons": [
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23ffffff'/%3E%3Cg transform='translate(26,26) scale(1.53)'%3E%3Cpath d='M 134 25 A 118 118 0 1 0 284 198 A 96 96 0 1 1 134 25 Z' fill='%23116A39'/%3E%3Cpolygon points='242,61 251,78 269,71 259,87 274,99 255,97 248,114 244,96 226,93 241,83' fill='%238CC63F'/%3E%3Cg fill='%230FA68B'%3E%3Cpath d='M 152 60 Q 152 52 160 52 L 165 52 L 165 148 L 195 148 L 195 150 L 152 150 Z'/%3E%3Cpath d='M 176 118 L 210 118 L 210 150 L 176 150 Z M 189 130 L 189 138 L 197 138 L 197 130 Z'/%3E%3Ccircle cx='186' cy='107' r='7'/%3E%3Ccircle cx='201' cy='107' r='7'/%3E%3Cpath d='M 130 98 Q 130 91 137 91 L 143 91 L 143 176 L 151 176 L 151 157 L 164 157 L 164 176 Q 164 189 151 189 L 13 189 L 13 176 Q 13 163 26 163 L 40 163 L 30 176 L 130 176 Z'/%3E%3Cpath d='M 170 157 L 204 157 L 204 186 Q 204 203 186 203 L 176 203 L 188 189 L 170 189 Z M 183 169 L 183 176 L 191 176 L 191 169 Z'/%3E%3Cpath d='M 204 176 L 219 176 L 219 157 L 232 157 L 232 176 L 248 176 L 248 164 Q 248 157 255 157 L 261 157 L 261 176 Q 261 189 248 189 L 204 189 Z'/%3E%3Ccircle cx='226' cy='145' r='7'/%3E%3Ccircle cx='155' cy='200' r='7'/%3E%3Ccircle cx='252' cy='200' r='7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E",
+"sizes": "192x192 512x512",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+]
+}
