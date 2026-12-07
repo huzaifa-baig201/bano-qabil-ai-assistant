@@ -4,9 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F6A3B" />
-  <meta name="description" content="Bano Qabil Student Portal, AI Career Coach, Student Account System, 5-Stage Admission Roadmap, and All 16 Official Courses." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BANO QABIL AI ASSISTANT" />
+  <meta name="application-name" content="BANO QABIL AI ASSISTANT" />
+  <meta name="description" content="BANO QABIL AI ASSISTANT — AI Career Coach, Student Account System, 5-Stage Admission Roadmap, and All 16 Official Courses." />
+  <link rel="icon" type="image/png" href="./logo%20qabil.png" />
+  <link rel="apple-touch-icon" href="./logo%20qabil.png" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Bano Qabil Student Portal &amp; AI Career Coach</title>
+  <title>BANO QABIL AI ASSISTANT</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1158,9 +1163,8 @@
 
     function renderAllBanoQabilLogos() {
       const customLogo = localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO);
-      const markup = customLogo
-        ? `<img src="${customLogo}" alt="Bano Qabil Logo" class="w-full h-full object-contain" />`
-        : OFFICIAL_BQ_SVG;
+      const imgSrc = customLogo || './logo%20qabil.png';
+      const markup = `<img src="${imgSrc}" alt="BANO QABIL AI ASSISTANT Logo" class="w-full h-full object-contain" onerror="this.outerHTML = OFFICIAL_BQ_SVG;" />`;
 
       document.querySelectorAll('.bq-logo-slot').forEach((slot) => {
         slot.innerHTML = markup;
