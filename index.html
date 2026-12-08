@@ -1041,18 +1041,16 @@
             <option value="concise">Concise &amp; Direct</option>
           </select>
         </div>
-      </div>
 
-      <div class="space-y-2.5">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-[#0F6A3B] dark:text-emerald-300">Custom Brand Emblem</div>
-        <input id="custom-logo-input" type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)" />
-        <div class="flex items-center gap-2.5">
-          <button type="button" onclick="document.getElementById('custom-logo-input').click()" class="px-3.5 py-2 rounded-xl bg-[#0F6A3B] text-white text-xs font-bold cursor-pointer">
-            Upload Custom Logo
-          </button>
-          <button type="button" onclick="resetCustomLogo()" class="px-3.5 py-2 rounded-xl bg-[#F2F6F4] dark:bg-emerald-950 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs font-bold cursor-pointer">
-            Use Official Vector
-          </button>
+        <div class="p-3 rounded-2xl bg-[#F4F8F6] dark:bg-emerald-950/70 border border-[#DCE6E2] dark:border-emerald-500/20 space-y-1.5">
+          <label for="setting-api-key" class="block text-xs font-bold">Gemini API Key (Optional — Built-in Smart AI works automatically without a key)</label>
+          <input
+            id="setting-api-key"
+            type="password"
+            onchange="updateSettingFromUI()"
+            placeholder="AIzaSy... (Optional for external hosting)"
+            class="w-full px-3 py-2 rounded-xl bg-white dark:bg-emerald-900 border border-[#D4E3DC] dark:border-emerald-500/30 text-xs focus:outline-none focus:border-[#0F6A3B]"
+          />
         </div>
       </div>
 
@@ -1088,7 +1086,8 @@
       compactMode: false,
       soundEnabled: true,
       autoSyncProfile: true,
-      aiResponseStyle: 'detailed'
+      aiResponseStyle: 'detailed',
+      customApiKey: ''
     };
 
     function generatePortalId() {
@@ -1115,6 +1114,7 @@
     let roadmapCompleted = [true, false, false, false, false];
     let chatConversationHistory = [];
     let isAiGenerating = false;
+    let builtInDiscoveryState = { active: false, step: 0 };
 
     const OFFICIAL_BQ_SVG = `
       <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bano Qabil Official Logo">
@@ -1497,6 +1497,7 @@
       const soundInput = document.getElementById('setting-sound');
       const autosyncInput = document.getElementById('setting-autosync');
       const aiStyleSelect = document.getElementById('setting-ai-style');
+      const apiKeyInput = document.getElementById('setting-api-key');
       const lightBtn = document.getElementById('setting-theme-light');
       const darkBtn = document.getElementById('setting-theme-dark');
 
@@ -1504,7 +1505,7 @@
       if (soundInput) soundInput.checked = Boolean(appSettings.soundEnabled);
       if (autosyncInput) autosyncInput.checked = Boolean(appSettings.autoSyncProfile);
       if (aiStyleSelect) aiStyleSelect.value = appSettings.aiResponseStyle || 'detailed';
-
+      if (apiKeyInput) apiKeyInput.value = appSettings.customApiKey || '';
       if (lightBtn && darkBtn) {
         if (appSettings.theme === 'light') {
           lightBtn.classList.add('nav-pill-active');
@@ -1542,6 +1543,7 @@
       appSettings.soundEnabled = Boolean(document.getElementById('setting-sound')?.checked);
       appSettings.autoSyncProfile = Boolean(document.getElementById('setting-autosync')?.checked);
       appSettings.aiResponseStyle = document.getElementById('setting-ai-style')?.value || 'detailed';
+      appSettings.customApiKey = (document.getElementById('setting-api-key')?.value || '').trim();
       localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
       applySettingsToUI();
       showToast('Settings saved.');
@@ -1560,6 +1562,12 @@
         dream: '',
         recommendedCourse: '',
         avoidCoursesText: ''
+      };
+      chatConversationHistory = [];
+      isAiGenerating = false;
+      builtInDiscoveryState = {
+        active: false,
+        step: 0
       };
       roadmapCompleted = [true, false, false, false, false];
       applySettingsToUI();
@@ -2252,57 +2260,213 @@
 
     function resetChat() {
       chatConversationHistory = [];
+      builtInDiscoveryState = { active: false, step: 0 };
       const container = document.getElementById('chat-messages');
       if (container) container.innerHTML = '';
 
       const welcomeText =
         "Assalam-o-Alaikum! I am your Bano Qabil AI Career & Admission Coach.\n\n" +
-        "I can chat with you in English, Urdu, Roman Urdu, Sindhi, or any language you prefer—just write in your language and I'll reply in kind.\n\n" +
-        "Tell me a little about yourself—your passion (shauq), current computer/skill level, goal, daily time range, and dream—or ask about registration, enrollment, fee slip, entry test, or campus interviews!";
+        "I work seamlessly on mobile and desktop in English, Roman Urdu, and Urdu.\n\n" +
+        "Tell me about yourself—your passion (shauq), current skill level, goal, daily time range, and dream—or ask about registration, enrollment, fee slip, entry test, campus interviews, or any of the 16 courses!";
       appendChatBubble('model', welcomeText);
+    }
+    function detectRomanUrduOrUrdu(text) {
+      if (/[\u0600-\u06FF]/.test(text)) return true;
+      const romanKeywords = [
+        'mujhe', 'mera', 'meri', 'kaise', 'kya', 'kia', 'kaunsa', 'konsa', 'batayein', 'batao',
+        'chahiye', 'chahta', 'chahti', 'karna', 'karni', 'shauq', 'shok', 'parhna', 'sikhna',
+        'nahi', 'hai', 'hain', 'hoon', 'hon', 'apna', 'apni', 'kab', 'kahan', 'feesslip', 'slip',
+        'bhai', 'yar', 'yaar', 'zaroorat', 'waqt', 'ghantay', 'ghante', 'abhi', 'pehle', 'pehlay'
+      ];
+      const lower = text.toLowerCase();
+      return romanKeywords.some((word) => new RegExp(`\\b${word}\\b`, 'i').test(lower));
+    }
+
+    function generateSmartLocalCoachReply(userText) {
+      const q = userText.toLowerCase();
+      const isRoman = detectRomanUrduOrUrdu(userText);
+
+      // Handle interactive step-by-step discovery if active
+      if (builtInDiscoveryState.active) {
+        if (builtInDiscoveryState.step === 1) {
+          studentProfile.shauq = userText.trim();
+          persistProfile();
+          updateLiveProfileCard();
+          builtInDiscoveryState.step = 2;
+          return isRoman
+            ? `Zabardast! Aapka shauq "${studentProfile.shauq}" note kar liya hai.\n\nAb Step 2: Aapka current computer ya technical skill level kya hai?\n1) Bilkul Beginner (Zero experience)\n2) Basic User (PC aur internet chala lete hain)\n3) Intermediate (Thori coding, design ya marketing aati hai)`
+            : `Great! I've noted your passion: "${studentProfile.shauq}".\n\nStep 2: What is your current computer or technical skill level?\n1) Absolute Beginner (Zero experience)\n2) Basic User (Comfortable with PC & internet)\n3) Intermediate (Familiar with basic coding, design, or marketing)`;
+        }
+        if (builtInDiscoveryState.step === 2) {
+          if (q.includes('zero') || q.includes('beginner') || q.includes('bilkul') || q.includes('1')) {
+            studentProfile.level = 'Absolute Beginner (Zero Experience)';
+          } else if (q.includes('inter') || q.includes('3') || q.includes('aati')) {
+            studentProfile.level = 'Intermediate (Ready for Coding/Advanced Tools)';
+          } else {
+            studentProfile.level = 'Basic User (Comfortable with PC/Internet)';
+          }
+          persistProfile();
+          updateLiveProfileCard();
+          builtInDiscoveryState.step = 3;
+          return isRoman
+            ? `Level "${studentProfile.level}" save ho gaya.\n\nStep 3: Aapka main goal kya hai?\n• Online Freelancing (Fiverr/Upwork)\n• Software House / Corporate Job\n• Apna Online Business / E-Commerce\n• Pehle strong IT foundation banana`
+            : `Got it—saved "${studentProfile.level}".\n\nStep 3: What is your primary career goal?\n• Online Freelancing (Fiverr/Upwork)\n• Software House or Corporate Job\n• Launch Your Own Online Business / Store\n• Build Strong Digital Foundations First`;
+        }
+        if (builtInDiscoveryState.step === 3) {
+          if (q.includes('job') || q.includes('office') || q.includes('company')) {
+            studentProfile.goal = 'Software House or Corporate Job';
+          } else if (q.includes('business') || q.includes('store') || q.includes('amazon') || q.includes('shopify')) {
+            studentProfile.goal = 'Launch My Own Online Business / Brand';
+          } else if (q.includes('foundation') || q.includes('basic')) {
+            studentProfile.goal = 'Build Strong Digital Foundations First';
+          } else {
+            studentProfile.goal = 'Start Online Freelancing Quickly';
+          }
+          persistProfile();
+          updateLiveProfileCard();
+          builtInDiscoveryState.step = 4;
+          return isRoman
+            ? `Goal "${studentProfile.goal}" note ho gaya.\n\nStep 4: Aap rozana kitna time (range) practice ke liye de sakte hain?\n• 1 se 2 ghantay daily\n• 2 se 4 ghantay daily\n• 4+ ghantay daily`
+            : `Noted your goal: "${studentProfile.goal}".\n\nStep 4: How many hours daily can you commit to practice?\n• 1 to 2 Hours Daily\n• 2 to 4 Hours Daily\n• 4+ Hours Daily`;
+        }
+        if (builtInDiscoveryState.step === 4) {
+          if (q.includes('1') || q.includes('kam') || q.includes('thora')) {
+            studentProfile.range = '1 to 2 Hours Daily (Light / Student Schedule)';
+          } else if (q.includes('4') || q.includes('zyada') || q.includes('full')) {
+            studentProfile.range = '4+ Hours Daily (Intensive Career Sprint)';
+          } else {
+            studentProfile.range = '2 to 4 Hours Daily (Balanced Focus)';
+          }
+          persistProfile();
+          updateLiveProfileCard();
+          builtInDiscoveryState.step = 5;
+          return isRoman
+            ? `Aakhri sawal (Step 5): Aapka sabse bada career dream kya hai? (Maslan: ghar baithe USD mein freelancing karna, software engineer banna, ya apna brand chalana?)`
+            : `Final question (Step 5): What is your biggest career dream? (For example: earning in USD as a freelancer, becoming a software engineer, or launching your own brand?)`;
+        }
+        if (builtInDiscoveryState.step === 5) {
+          studentProfile.dream = userText.trim();
+          builtInDiscoveryState.active = false;
+          builtInDiscoveryState.step = 0;
+
+          if (q.includes('code') || q.includes('web') || q.includes('app') || q.includes('software') || q.includes('python')) {
+            studentProfile.shauq = 'Coding & Software Development';
+          } else if (q.includes('design') || q.includes('graphic') || q.includes('video') || q.includes('edit')) {
+            studentProfile.shauq = 'Graphic Design, UI/UX & Video';
+          } else if (q.includes('market') || q.includes('amazon') || q.includes('shopify') || q.includes('ecom') || q.includes('seo')) {
+            studentProfile.shauq = 'Digital Marketing & E-Commerce';
+          }
+
+          const verdict = computeCourseRecommendation();
+          studentProfile.recommendedCourse = verdict.bestCourse;
+          studentProfile.avoidCoursesText = verdict.avoid;
+          persistProfile();
+          updateLiveProfileCard();
+          syncActiveAccountToCloud();
+          syncStudentIdCardUI();
+
+          return isRoman
+            ? `Aapki poori profile analyze kar li gayi hai! Yeh raha aapka personalized Bano Qabil result:\n\n✅ #1 Best Course: ${verdict.bestCourse} (${verdict.matchScore})\n• Kyun Best Hai: ${verdict.reason}\n• Doosre Achay Options: ${verdict.runners}\n\n⚠️ Abhi Kin Courses Se Bachein:\n${verdict.avoid}\n\nAgla Qadam: "My Account" mein apna account banayein aur "Admission Roadmap" mein registration aur fee slip ke steps follow karein!`
+            : `Your complete student profile has been analyzed! Here is your personalized Bano Qabil match:\n\n✅ #1 Best Course: ${verdict.bestCourse} (${verdict.matchScore})\n• Why It Fits: ${verdict.reason}\n• Strong Alternatives: ${verdict.runners}\n\n⚠️ Courses to Hold Off On Initially:\n${verdict.avoid}\n\nNext Step: Save your profile in "My Account" and check the "Admission Roadmap" tab for registration and fee slip steps!`;
+        }
+      }
+
+      // Check if user wants interactive discovery or mentions personal profile
+      if (
+        q.includes('ask my info') ||
+        q.includes('discover') ||
+        q.includes('recommend') ||
+        q.includes('choose the right') ||
+        q.includes('kaunsa course') ||
+        q.includes('konsa course') ||
+        q.includes('here is my student profile')
+      ) {
+        if (q.includes('here is my student profile') || (studentProfile.shauq && studentProfile.level && studentProfile.range)) {
+          const verdict = computeCourseRecommendation();
+          return isRoman
+            ? `Aapki saved profile ke mutabiq:\n\n✅ Best Course: ${verdict.bestCourse} (${verdict.matchScore})\n• Wajah: ${verdict.reason}\n• Alternatives: ${verdict.runners}\n\n⚠️ Abhi Avoid Karein:\n${verdict.avoid}\n\nAgar aap apni info update karna chahein to "Career Profiler" tab use karein ya yahin likhein!`
+            : `Based on your student profile:\n\n✅ #1 Recommended Course: ${verdict.bestCourse} (${verdict.matchScore})\n• Why It Fits: ${verdict.reason}\n• Runner-Up Tracks: ${verdict.runners}\n\n⚠️ Hold Off Initially:\n${verdict.avoid}\n\nWould you like step-by-step guidance on registering and generating your fee slip for ${verdict.bestCourse}?`;
+        }
+
+        builtInDiscoveryState.active = true;
+        builtInDiscoveryState.step = 1;
+        return isRoman
+          ? `Bilkul! Sahi course recommend karne ke liye pehle aapki 5 chhoti si maloomat lete hain.\n\nStep 1: Aapka sabse zyada shauq (passion) kis field mein hai?\n1) Coding & Software (Web, Mobile App, Python)\n2) Graphic Design, UI/UX & Video Editing\n3) Digital Marketing, SEO & E-Commerce (Amazon/Shopify)\n4) Office IT, Data Analytics & Business English`
+          : `I'd love to help! Before recommending a course, let's do a quick 5-step discovery.\n\nStep 1: What is your main passion or area of interest?\n1) Coding & Software (Web, Mobile Apps, Python)\n2) Graphic Design, UI/UX & Video Editing\n3) Digital Marketing, SEO & E-Commerce (Amazon/Shopify)\n4) Office IT, Data Analytics & Business English`;
+      }
+
+      // Specific course lookup across all 16 courses
+      const matchedCourse = coursesDatabase.find(
+        (c) => q.includes(c.name.toLowerCase()) || q.includes(c.id.replace('-', ' '))
+      );
+      if (matchedCourse) {
+        return isRoman
+          ? `📘 ${matchedCourse.name} (${matchedCourse.faculty} • ${matchedCourse.duration})\n• Level: ${matchedCourse.levelTag}\n• Kis Ke Liye Best Hai: ${matchedCourse.bestFor}\n• Kis Ke Liye Abhi Sahi Nahi: ${matchedCourse.notIdealFor}\n• Career Scope: ${matchedCourse.career}\n\nApply karne ke liye official Bano Qabil portal par register karein aur apni fee slip generate karein.`
+          : `📘 ${matchedCourse.name} (${matchedCourse.faculty} • ${matchedCourse.duration})\n• Level: ${matchedCourse.levelTag}\n• Best For: ${matchedCourse.bestFor}\n• Not Ideal For: ${matchedCourse.notIdealFor}\n• Career Outcomes: ${matchedCourse.career}\n\nTo apply, register on the official Bano Qabil portal, generate your fee slip, and prepare for the Entry Test.`;
+      }
+
+      // Registration & Enrollment
+      if (q.includes('register') || q.includes('registration') || q.includes('enroll') || q.includes('apply') || q.includes('dakhla')) {
+        return isRoman
+          ? `📝 Bano Qabil Registration & Enrollment Ka Tareeqa:\n1. Online Portal Par Jayein: Official Bano Qabil student registration portal kholein aur apna account banayein.\n2. Form Fill Karein: Apna naam, CNIC/B-Form, active WhatsApp number, campus/city aur pasandeeda course select karein.\n3. Fee Slip / Challan Generate Karein: Form submit hone ke baad apna challan download karein aur muqarrara tareekh se pehle pay karein.\n4. Entry Test & Interview: Payment verify hone ke baad aapko SMS/WhatsApp/Email aur portal par Admit Card milega. Test aur Campus Interview pass karne par final enrollment mukammal hoti hai.`
+          : `📝 How to Register & Enroll in Bano Qabil:\n1. Online Registration: Open the official Bano Qabil student portal and submit your personal details, CNIC/B-Form, active WhatsApp number, preferred campus, and target course.\n2. Fee Slip Generation: Download your generated fee slip/challan immediately after submission and complete payment before the deadline.\n3. Entry Test: Once verified, download your Admit Card via portal/email/WhatsApp updates and appear at your designated test venue.\n4. Campus Interview & Final Enrollment: Shortlisted candidates attend an on-campus interview, after which final class enrollment is confirmed.`;
+      }
+
+      // Fee Slip / Challan
+      if (q.includes('fee') || q.includes('slip') || q.includes('challan') || q.includes('payment')) {
+        return isRoman
+          ? `🧾 Fee Slip / Challan Kaise Generate Aur Verify Karein:\n1. Registration form submit karne ke foran baad student portal dashboard par "Generate / Download Fee Slip" ka option aata hai.\n2. Apni slip ka PDF ya screenshot save kar lein.\n3. Slip par diye gaye bank ya digital payment method ke zariye payment karein aur receipt sambhal kar rakhein.\n4. Payment verify hone par aapka portal status update ho jata hai aur Entry Test ke liye Admit Card jari hota hai.`
+          : `🧾 How to Generate & Verify Your Bano Qabil Fee Slip:\n1. Immediately after submitting your online registration form, click "Download / Print Fee Slip" in your student portal dashboard.\n2. Save a clear copy of the challan/slip and pay via the specified bank or online channel before the due date.\n3. Keep your payment receipt safe—once verified, your portal status updates and your Entry Test Admit Card becomes available.`;
+      }
+
+      // Entry Test & Admit Card
+      if (q.includes('test') || q.includes('admit') || q.includes('exam') || q.includes('roll')) {
+        return isRoman
+          ? `✍️ Entry Test Venue Aur Admit Card Ki Maloomat:\n1. Fee slip verify hone ke baad aapka Admit Card student portal par aur email/WhatsApp/SMS ke zariye jari kiya jata hai.\n2. Admit Card par aapke test center/campus ka naam, tareekh aur reporting time likha hota hai.\n3. Test wale din printed Admit Card aur apna asl CNIC ya B-Form zaroor sath le kar jayein.\n4. Test mein basic English, logical reasoning aur general IT/computer awareness ke sawalat hotay hain.`
+          : `✍️ Entry Test Venue & Admit Card Details:\n1. Once your fee slip is verified, your Admit Card is issued on the student portal and notified via email/WhatsApp/SMS.\n2. Your Admit Card lists your exact test campus/venue, date, and reporting time.\n3. Bring a printed copy of your Admit Card along with your original CNIC or B-Form on test day.\n4. The test covers basic English comprehension, logical reasoning, and fundamental IT awareness.`;
+      }
+
+      // Campus Interview
+      if (q.includes('interview') || q.includes('selection') || q.includes('campus')) {
+        return isRoman
+          ? `🎙️ Campus Interview Ki Maloomat:\n1. Entry Test pass karne wale candidates ko campus interview ke liye shortlist kiya jata hai.\n2. Interview ki tareekh, time aur campus location ki ittila aapko official email, WhatsApp/SMS aur student portal notification ke zariye milti hai.\n3. Interview mein aapka shauq, daily practice time aur course ke mutabiq motivation dekhi jati hai.`
+          : `🎙️ Campus Interview Details:\n1. Candidates who clear the Entry Test are shortlisted for an on-campus interview.\n2. You will receive your interview date, time slot, and campus address via official email, WhatsApp/SMS, and portal alerts.\n3. During the interview, counselors verify your motivation, daily practice schedule, and course fit.`;
+      }
+
+      // Default helpful prompt
+      return isRoman
+        ? `Main aapki madad ke liye hazir hoon! Aap mujh se yeh pooch sakte hain:\n• "Mere liye kaunsa course best hai?" (Main pehle aapka shauq, level, time range aur dream pooch kar best course bataunga)\n• "Registration aur enrollment kaise hogi?"\n• "Fee slip / challan kaise generate karein?"\n• "Entry test aur interview kahan aur kab hoga?"`
+        : `I'm ready to help! You can ask me:\n• "Help me choose the right course" (I'll ask about your passion, level, time range, and dream first)\n• "How do I register and enroll?"\n• "How do I generate my fee slip / challan?"\n• "Where and when are the Entry Test and Campus Interview?"`;
     }
 
     function buildCoachSystemPrompt() {
-      const courseListText = coursesDatabase
-        .map((c) => `- ${c.name} [${c.faculty} | ${c.levelTag}]: Best for: ${c.bestFor} | Not ideal for: ${c.notIdealFor}`)
+      const courseCatalogText = coursesDatabase
+        .map((c) => `- ${c.name} (${c.faculty}, ${c.levelTag}): Best for ${c.bestFor} Avoid if: ${c.notIdealFor}`)
         .join('\n');
 
-      const profileContext = appSettings.autoSyncProfile
-        ? `\nCURRENT STUDENT SNAPSHOT:
-- Name: ${activeAccount?.name || 'Guest'}
-- Portal ID: ${studentProfile.portalId}
-- Passion: ${studentProfile.shauq || 'Not provided yet'}
-- Skill Level: ${studentProfile.level || 'Not provided yet'}
-- Goal: ${studentProfile.goal || 'Not provided yet'}
-- Daily Time Range: ${studentProfile.range || 'Not provided yet'}
-- Dream: ${studentProfile.dream || 'Not provided yet'}
-- Recommended Course: ${studentProfile.recommendedCourse || 'Not generated yet'}`
-        : '';
+      const profileSummary = appSettings.autoSyncProfile
+        ? `Student Profile: Passion="${studentProfile.shauq || 'Unknown'}", Level="${studentProfile.level || 'Unknown'}", Goal="${studentProfile.goal || 'Unknown'}", Daily Range="${studentProfile.range || 'Unknown'}", Dream="${studentProfile.dream || 'Unknown'}", Current Match="${studentProfile.recommendedCourse || 'None'}".`
+        : 'Student Profile auto-sync is disabled.';
 
-      const styleInstruction = appSettings.aiResponseStyle === 'concise'
-        ? 'Keep answers crisp, clear, and well-structured without fluff.'
-        : 'Give warm, thorough, well-structured guidance with clear next steps.';
+      const styleRule = appSettings.aiResponseStyle === 'concise'
+        ? 'Keep answers concise, scannable, and direct.'
+        : 'Provide structured, clear, step-by-step guidance.';
 
-      return `You are the official Bano Qabil AI Career & Admission Coach for Alkhidmat's Bano Qabil youth program.
-LANGUAGE RULE (CRITICAL): Always detect the language and script the user writes in (English, Roman Urdu, Urdu script, Sindhi, Arabic, etc.) and respond fluently and naturally in that exact same language. If the user switches languages mid-conversation, switch immediately to match them.
-${styleInstruction}
-
-COURSE RECOMMENDATION RULE:
-- If a student asks for course advice without sharing their background yet, first ask about their passion/interest, current skill/computer level, goal (freelancing, job, business, or foundation), daily available time, and career dream—or give an initial recommendation while explaining which courses fit best and which courses they should avoid initially based on time/skill mismatch.
-- Always be honest about fit vs. mismatch across all 16 official Bano Qabil courses:
-${courseListText}
-
-ADMISSION PROCESS KNOWLEDGE:
-1. Online Registration & Enrollment: Create account/portal profile, select campus/shift & course, submit details.
-2. Fee Slip / Challan: Generate fee slip/challan via portal/application steps, pay before deadline, and keep payment confirmation for admit card/enrollment verification.
-3. Entry Test: Admit card / test schedule & venue details are shared via email, WhatsApp, or portal announcement; bring CNIC/B-Form and admit card.
-4. Campus Interview: Shortlisted candidates are notified for an on-campus interview to verify motivation, schedule commitment, and course fit.
-5. Final Enrollment: Selected students complete enrollment formalities and join classes.
-${profileContext}`;
+      return `You are the official Bano Qabil AI Career & Admission Coach. Always reply in the exact language/script the user writes in (English, Roman Urdu, Urdu script, Sindhi, etc.). ${styleRule}
+If the student asks for a course recommendation without sharing their background, first ask for their Passion (Shauq), Current Skill Level, Career Goal, Daily Time Range, and Dream before giving a final verdict. Always explain which course is #1 best for them and which course(s) they should hold off on initially.
+Official Bano Qabil Admission Process:
+1. Online Registration on the official Bano Qabil student portal (CNIC/B-Form, active WhatsApp/email, preferred campus & course).
+2. Fee Slip / Challan generation immediately after registration; pay before deadline and keep receipt.
+3. Entry Test & Admit Card: notified via portal, email, and WhatsApp/SMS; bring printed Admit Card and original CNIC/B-Form.
+4. Campus Interview: shortlisted candidates are notified via email, WhatsApp, and portal with venue and timing.
+5. Final Enrollment & batch orientation.
+All 16 Official Courses:
+${courseCatalogText}
+${profileSummary}`;
     }
 
     async function fetchGeminiCounselorReply(userText) {
-      const apiKey = "";
+      const apiKey = (appSettings.customApiKey || "").trim();
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
       const payload = {
@@ -2312,7 +2476,7 @@ ${profileContext}`;
         }
       };
 
-      const delays = [1000, 2000, 4000];
+      const delays = [800, 1600];
       for (let attempt = 0; attempt <= delays.length; attempt++) {
         try {
           const response = await fetch(apiUrl, {
@@ -2368,9 +2532,12 @@ ${profileContext}`;
           parts: [{ text: aiReply }]
         });
       } catch (err) {
-        const fallback =
-          "I'm having trouble connecting to the live AI service right now. Meanwhile, you can use the **Career Profiler** tab to match your passion, skill level, and daily time against all **16 Bano Qabil courses**, or check the **Admission Roadmap** tab for step-by-step details on registration, fee slip, entry test, and interviews.";
-        if (thinkingBubble) thinkingBubble.textContent = fallback;
+        const smartReply = generateSmartLocalCoachReply(questionText);
+        if (thinkingBubble) thinkingBubble.textContent = smartReply;
+        chatConversationHistory.push({
+          role: 'model',
+          parts: [{ text: smartReply }]
+        });
       } finally {
         isAiGenerating = false;
         if (sendBtn) sendBtn.disabled = false;
